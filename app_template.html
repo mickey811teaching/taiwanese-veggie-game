@@ -1,0 +1,4260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>菜市仔・台語蔬菜配對屋（隨身碟單人離線版）</title>
+<style>
+  :root {
+    --bg: #FAF6EE;
+    --bg-warm: #F2EADB;
+    --surface: #FFFFFF;
+    --surface-soft: #FCFBF7;
+    --ink: #243028;
+    --ink-soft: #5A6B60;
+    --border: #E4D9C5;
+    --border-strong: #CFC0A4;
+    --green: #2D6A4F;
+    --green-dark: #1E4D38;
+    --green-soft: #E6F3EC;
+    --orange: #D95D39;
+    --orange-soft: #FDECE6;
+    --gold: #DF9A2B;
+    --gold-soft: #FDF5E2;
+    --blue: #2A6F97;
+    --blue-soft: #E7F2F8;
+    --plum: #6D4C8A;
+    --plum-soft: #F1EBF7;
+    --red: #C84B4B;
+    --red-soft: #FCEAEA;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --shadow-card: 0 4px 0 #DDD1BC, 0 10px 24px rgba(36, 48, 40, 0.07);
+    --shadow-soft: 0 6px 20px rgba(36, 48, 40, 0.08);
+    --font-zh: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Heiti TC", sans-serif;
+    --font-tailo: "Segoe UI", "Calibri", "Arial", "Helvetica Neue", sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(45, 106, 79, 0.07) 0%, transparent 38%),
+      radial-gradient(circle at 88% 15%, rgba(223, 154, 43, 0.09) 0%, transparent 36%),
+      radial-gradient(#E3D7C3 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 26px 26px;
+    color: var(--ink);
+    font-family: var(--font-zh);
+    line-height: 1.5;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+  }
+
+  /* ===== Top Header ===== */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(250, 246, 238, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1.5px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-align: left;
+    padding: 4px 8px 4px 2px;
+    border-radius: 12px;
+    transition: transform 0.15s ease;
+  }
+  .brand:hover { transform: translateY(-1px); }
+  .brand-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #2D6A4F, #40916C);
+    color: #FFF;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    box-shadow: 0 3px 0 #1B4332;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    box-shadow: 0 2px 0 var(--border);
+    transition: all 0.14s ease;
+  }
+  .btn-pill:hover {
+    transform: translateY(-1px);
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .btn-pill:active {
+    transform: translateY(1px);
+    box-shadow: none;
+  }
+  .btn-pill.active-btn {
+    background: var(--green);
+    color: #FFF;
+    border-color: var(--green-dark);
+    box-shadow: 0 2px 0 var(--green-dark);
+  }
+
+  /* ===== Main Container ===== */
+  .app-main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px 20px 44px;
+  }
+
+  .view { display: none; }
+  .view.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== Setup Panel (Home) ===== */
+  .hero-strip {
+    background: linear-gradient(135deg, #2D6A4F 0%, #3A7D5E 58%, #4F8F67 100%);
+    color: #FFF;
+    border-radius: var(--radius-lg);
+    padding: 16px 24px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: 0 5px 0 #1B4332, 0 12px 28px rgba(27, 67, 50, 0.18);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-strip::after {
+    content: "";
+    position: absolute;
+    right: -30px;
+    bottom: -40px;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+  .hero-text h1 {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 3vw, 29px);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .hero-text p {
+    margin: 0;
+    font-size: 14.5px;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 600px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    z-index: 1;
+  }
+  .hero-stat-chip {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 14px;
+    padding: 8px 14px;
+    text-align: center;
+    min-width: 92px;
+  }
+  .hero-stat-chip .num {
+    font-size: 20px;
+    font-weight: 800;
+    display: block;
+    line-height: 1.15;
+  }
+  .hero-stat-chip .lbl {
+    font-size: 11.5px;
+    opacity: 0.9;
+  }
+
+  .setup-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-card);
+  }
+  .setup-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.55fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .setup-grid { grid-template-columns: 1fr; }
+  }
+  .setup-section-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--green-dark);
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .step-dot {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #FFF;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .seg-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .seg-btn {
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    background: var(--surface-soft);
+    border: 1.5px solid var(--border);
+    color: var(--ink);
+    transition: all 0.14s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .seg-btn:hover {
+    border-color: var(--green);
+    background: var(--green-soft);
+  }
+  .seg-btn.selected {
+    background: var(--green);
+    color: #FFF;
+    border-color: var(--green-dark);
+    box-shadow: 0 2px 0 var(--green-dark);
+  }
+  .seg-btn .sub-tag {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.08);
+  }
+  .seg-btn.selected .sub-tag {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .pair-builder {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--bg);
+    border: 1.5px dashed var(--border-strong);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .pair-side {
+    flex: 1;
+    min-width: 195px;
+  }
+  .pair-side-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .type-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .type-pill {
+    padding: 7px 9px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #FFF;
+    border: 1.5px solid var(--border);
+    text-align: center;
+    transition: all 0.14s ease;
+  }
+  .type-pill:hover { border-color: var(--green); }
+  .type-pill.selected[data-type="img"] { background: var(--green); color: #FFF; border-color: var(--green-dark); }
+  .type-pill.selected[data-type="zh"] { background: var(--blue); color: #FFF; border-color: #1D5170; }
+  .type-pill.selected[data-type="hanzi"] { background: var(--orange); color: #FFF; border-color: #A84326; }
+  .type-pill.selected[data-type="tailo"] { background: var(--plum); color: #FFF; border-color: #503469; }
+
+  .swap-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #FFF;
+    border: 1.5px solid var(--border-strong);
+    font-size: 17px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 0 var(--border);
+    transition: transform 0.18s ease;
+  }
+  .swap-btn:hover { transform: rotate(180deg); border-color: var(--green); color: var(--green); }
+
+  .preset-row {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .preset-label {
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 700;
+    margin-right: 2px;
+  }
+  .preset-chip {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg-warm);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    transition: all 0.12s ease;
+  }
+  .preset-chip:hover {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+  }
+  .preset-chip.active-preset {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: var(--green-dark);
+  }
+
+  /* ===== 3 Game Cards Grid ===== */
+  .games-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 0 0 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .games-heading h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+  }
+  .current-pair-summary {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--green-dark);
+    background: var(--green-soft);
+    padding: 5px 13px;
+    border-radius: 999px;
+    border: 1px solid #C2E0CF;
+  }
+
+  .game-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+  }
+  .game-card { grid-column: span 2; }
+  .game-card.wide-card { grid-column: span 3; }
+  @media (max-width: 900px) {
+    .game-cards-grid { grid-template-columns: 1fr; }
+    .game-card, .game-card.wide-card { grid-column: span 1; }
+  }
+
+  .game-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+    position: relative;
+  }
+  .game-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--green);
+  }
+  .game-card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+  }
+  .game-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .game-icon.g1 { background: var(--green-soft); color: var(--green); border: 1.5px solid #BFE0CD; }
+  .game-icon.g2 { background: var(--orange-soft); color: var(--orange); border: 1.5px solid #F3C4B5; }
+  .game-icon.g3 { background: var(--gold-soft); color: #B87914; border: 1.5px solid #EFD59B; }
+  .game-icon.g4 { background: var(--plum-soft); color: var(--plum); border: 1.5px solid #D3BFE6; }
+  .game-icon.g5 { background: var(--blue-soft); color: var(--blue); border: 1.5px solid #B6D7E8; }
+
+  .game-card h3 {
+    margin: 0 0 3px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .game-card .game-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .game-desc {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .game-options {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .opt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .opt-row select {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border-strong);
+    background: #FFF;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .toggle-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-wrap input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--green);
+    cursor: pointer;
+  }
+
+  .best-row {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #9A6612;
+    background: var(--gold-soft);
+    border-radius: 9px;
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .btn-play {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 13px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #FFF;
+    background: var(--green);
+    box-shadow: 0 4px 0 var(--green-dark);
+    transition: all 0.14s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .btn-play:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .btn-play:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--green-dark); }
+  .btn-play.orange { background: var(--orange); box-shadow: 0 4px 0 #A53F22; }
+  .btn-play.gold { background: #D1881A; box-shadow: 0 4px 0 #965D09; }
+  .btn-play.plum { background: var(--plum); box-shadow: 0 4px 0 #4B3063; }
+  .btn-play.blue { background: var(--blue); box-shadow: 0 4px 0 #1B4E6B; }
+
+  .new-ribbon {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--orange-soft);
+    color: var(--orange);
+    border: 1px solid #F3C4B5;
+  }
+
+  /* ===== Shared Game HUD ===== */
+  .game-hud {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hud-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hud-title {
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .hud-mode-badge {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green-dark);
+  }
+  .hud-stats {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hud-stat {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 5px 12px;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .hud-stat span.val { color: var(--green-dark); }
+  .hud-stat.combo-hot {
+    background: var(--orange-soft);
+    border-color: var(--orange);
+    color: var(--orange);
+    animation: popBounce 0.3s ease;
+  }
+
+  /* Match Knowledge Toast */
+  .knowledge-banner {
+    min-height: 54px;
+    margin-bottom: 14px;
+    border-radius: 13px;
+    padding: 10px 16px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+  }
+  .knowledge-banner.highlight {
+    background: var(--green-soft);
+    border-color: var(--green);
+  }
+  .knowledge-banner.wrong-flash {
+    background: var(--red-soft);
+    border-color: var(--red);
+  }
+  .kb-thumb {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    object-fit: contain;
+    background: #FFF;
+    border: 1px solid var(--border);
+    padding: 2px;
+    flex-shrink: 0;
+  }
+  .kb-main {
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .kb-tailo {
+    font-family: var(--font-tailo);
+    color: var(--plum);
+    font-weight: 700;
+  }
+  .kb-note {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin-left: 6px;
+  }
+
+  /* ===== Shared Card Content Rendering ===== */
+  .type-chip {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+  }
+  .type-chip.img { background: var(--green-soft); color: var(--green-dark); }
+  .type-chip.zh { background: var(--blue-soft); color: var(--blue); }
+  .type-chip.hanzi { background: var(--orange-soft); color: var(--orange); }
+  .type-chip.tailo { background: var(--plum-soft); color: var(--plum); }
+
+  .card-text-zh {
+    font-family: var(--font-zh);
+    font-size: clamp(20px, 2.4vw, 27px);
+    font-weight: 800;
+    color: var(--ink);
+    text-align: center;
+    line-height: 1.25;
+  }
+  .card-text-hanzi {
+    font-family: var(--font-zh);
+    font-size: clamp(20px, 2.5vw, 28px);
+    font-weight: 800;
+    color: #9E3B20;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .card-text-tailo {
+    font-family: var(--font-tailo);
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 700;
+    color: var(--plum);
+    text-align: center;
+    line-height: 1.45;
+    word-break: break-word;
+  }
+  .card-img {
+    width: 100%;
+    height: 100%;
+    max-width: 112px;
+    max-height: 112px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* ===== GAME 1: Memory Flip ===== */
+  .memory-board {
+    display: grid;
+    gap: 11px;
+    margin: 0 auto;
+  }
+  .memory-board.cols-4 { grid-template-columns: repeat(4, 1fr); max-width: 680px; }
+  .memory-board.cols-6 { grid-template-columns: repeat(6, 1fr); max-width: 1020px; }
+  @media (max-width: 820px) {
+    .memory-board.cols-6 { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 540px) {
+    .memory-board.cols-4, .memory-board.cols-6 { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  }
+
+  .mem-card {
+    perspective: 900px;
+    aspect-ratio: 1 / 0.96;
+    cursor: pointer;
+    position: relative;
+  }
+  .mem-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    border-radius: 16px;
+  }
+  .mem-card.flipped .mem-inner,
+  .mem-card.matched .mem-inner {
+    transform: rotateY(180deg);
+  }
+  .mem-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    user-select: none;
+  }
+  .mem-back {
+    background: linear-gradient(145deg, #2D6A4F, #3F8B66);
+    border: 2px solid #1E4D38;
+    box-shadow: 0 4px 0 #1B4332;
+    color: rgba(255, 255, 255, 0.92);
+    gap: 4px;
+  }
+  .mem-back.side-b {
+    background: linear-gradient(145deg, #D95D39, #E67E53);
+    border-color: #A53F22;
+    box-shadow: 0 4px 0 #8E3319;
+  }
+  .mem-back .back-emblem {
+    font-size: 30px;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.16));
+  }
+  .mem-back .back-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .mem-card:not(.flipped):not(.matched):hover .mem-back {
+    filter: brightness(1.06);
+  }
+
+  .mem-front {
+    transform: rotateY(180deg);
+    background: #FFFFFF;
+    border: 2px solid var(--border-strong);
+    box-shadow: 0 4px 0 #DDD1BC;
+    justify-content: space-between;
+    padding: 8px 8px 10px;
+  }
+  .mem-front-body {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .mem-card.matched .mem-front {
+    border-color: var(--green);
+    background: #F4FBF6;
+    box-shadow: 0 4px 0 #A7D7BC;
+    animation: matchPop 0.36s ease;
+  }
+  .mem-card.wrong .mem-front {
+    border-color: var(--red);
+    background: var(--red-soft);
+    animation: shakeX 0.36s ease;
+  }
+
+  /* ===== GAME 2: Line Connect ===== */
+  .connect-stage {
+    position: relative;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 18px;
+    box-shadow: var(--shadow-card);
+  }
+  .connect-cols {
+    display: grid;
+    grid-template-columns: 1fr minmax(72px, 160px) 1fr;
+    align-items: stretch;
+    position: relative;
+    z-index: 2;
+  }
+  @media (max-width: 640px) {
+    .connect-cols { grid-template-columns: 1fr 48px 1fr; }
+    .connect-stage { padding: 14px 10px; }
+  }
+  .connect-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .connect-col-head {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    margin-bottom: 2px;
+  }
+  .connect-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .conn-card {
+    position: relative;
+    background: var(--surface-soft);
+    border: 2px solid var(--border);
+    border-radius: 15px;
+    min-height: 86px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--border);
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+  .conn-card:hover:not(.matched) {
+    border-color: var(--green);
+    background: #FFF;
+    transform: translateY(-1px);
+  }
+  .conn-card.selected {
+    border-color: var(--orange);
+    background: var(--orange-soft);
+    box-shadow: 0 0 0 3px rgba(217, 93, 57, 0.22);
+  }
+  .conn-card.matched {
+    border-color: var(--green);
+    background: var(--green-soft);
+    box-shadow: 0 2px 0 #B5D9C4;
+    cursor: default;
+  }
+  .conn-card.wrong {
+    border-color: var(--red);
+    background: var(--red-soft);
+    animation: shakeX 0.36s ease;
+  }
+  .conn-card .card-img {
+    max-width: 72px;
+    max-height: 72px;
+  }
+  .conn-dot {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #FFF;
+    border: 3px solid var(--border-strong);
+    z-index: 4;
+    transition: all 0.15s ease;
+  }
+  .conn-card.left-card .conn-dot { right: -9px; }
+  .conn-card.right-card .conn-dot { left: -9px; }
+  .conn-card.selected .conn-dot {
+    border-color: var(--orange);
+    background: var(--orange);
+    transform: translateY(-50%) scale(1.22);
+  }
+  .conn-card.matched .conn-dot {
+    border-color: var(--green);
+    background: var(--green);
+  }
+
+  .round-progress-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .round-pip {
+    height: 10px;
+    width: 34px;
+    border-radius: 999px;
+    background: var(--border);
+    transition: all 0.2s ease;
+  }
+  .round-pip.done { background: var(--green); }
+  .round-pip.current { background: var(--orange); width: 46px; }
+
+  /* ===== GAME 3: Speed Order Quiz ===== */
+  .speed-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .timer-track {
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--border);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .timer-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #2D6A4F, #52B788);
+    border-radius: 999px;
+    transition: width 0.2s linear, background 0.3s ease;
+  }
+  .timer-fill.low { background: linear-gradient(90deg, #D95D39, #E76F51); }
+
+  .order-ticket {
+    background: var(--surface);
+    border: 2px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px 24px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .ticket-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .ticket-prompt-hint {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink-soft);
+  }
+  .ticket-body {
+    min-height: 138px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .ticket-body .card-img {
+    max-width: 152px;
+    max-height: 152px;
+  }
+  .ticket-body .card-text-zh,
+  .ticket-body .card-text-hanzi {
+    font-size: clamp(32px, 4.5vw, 44px);
+  }
+  .ticket-body .card-text-tailo {
+    font-size: clamp(26px, 3.6vw, 36px);
+  }
+
+  .speed-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .speed-options.opts-6 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  @media (max-width: 620px) {
+    .speed-options.opts-6 { grid-template-columns: repeat(2, 1fr); }
+  }
+  .speed-opt-btn {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    min-height: 112px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 4px 0 var(--border);
+    transition: all 0.13s ease;
+    position: relative;
+  }
+  .speed-opt-btn:hover:not(:disabled) {
+    border-color: var(--green);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #C2D8CA;
+  }
+  .speed-opt-btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--border);
+  }
+  .speed-opt-btn.correct {
+    background: var(--green-soft);
+    border-color: var(--green);
+    box-shadow: 0 4px 0 #9FD0B3;
+    animation: matchPop 0.3s ease;
+  }
+  .speed-opt-btn.wrong {
+    background: var(--red-soft);
+    border-color: var(--red);
+    box-shadow: 0 4px 0 #E5ACAC;
+    animation: shakeX 0.35s ease;
+  }
+  .speed-opt-btn .opt-key {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+  }
+  .speed-opt-btn .card-img {
+    max-width: 96px;
+    max-height: 96px;
+  }
+
+  .speed-feedback-bar {
+    margin-top: 14px;
+    min-height: 54px;
+    border-radius: 14px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .speed-feedback-bar.ok { background: var(--green-soft); border-color: var(--green); color: var(--green-dark); }
+  .speed-feedback-bar.bad { background: var(--red-soft); border-color: var(--red); color: #8F2424; }
+
+  /* ===== GAME 4: Taiwanese Word Builder (台語拼字高手) ===== */
+  .builder-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .builder-card {
+    background: var(--surface);
+    border: 2px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px 24px;
+    box-shadow: var(--shadow-card);
+    text-align: center;
+  }
+  .builder-art {
+    width: 175px;
+    height: 175px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    margin: 6px auto 8px;
+    display: block;
+  }
+  .builder-zh-hint {
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--blue);
+    background: var(--blue-soft);
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .builder-slots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-height: 68px;
+    margin: 6px 0 18px;
+  }
+  .builder-dash {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--border-strong);
+    user-select: none;
+  }
+  .builder-slot {
+    min-width: 68px;
+    height: 62px;
+    padding: 0 14px;
+    border-radius: 14px;
+    border: 2.5px dashed var(--border-strong);
+    background: var(--bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 800;
+    color: #9E3B20;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .builder-slot.tailo-mode {
+    font-family: var(--font-tailo);
+    font-size: 23px;
+    color: var(--plum);
+    min-width: 82px;
+  }
+  .builder-slot.filled {
+    border-style: solid;
+    border-color: var(--plum);
+    background: #FFF;
+    box-shadow: 0 3px 0 #D8C7E8;
+  }
+  .builder-slot.slot-ok {
+    border-color: var(--green);
+    background: var(--green-soft);
+    color: var(--green-dark);
+    box-shadow: 0 3px 0 #A7D7BC;
+    animation: matchPop 0.3s ease;
+  }
+  .builder-slot.slot-bad {
+    border-color: var(--red);
+    background: var(--red-soft);
+    color: var(--red);
+    animation: shakeX 0.35s ease;
+  }
+  .builder-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .builder-tile {
+    min-width: 64px;
+    height: 58px;
+    padding: 0 16px;
+    border-radius: 14px;
+    background: var(--surface-soft);
+    border: 2px solid var(--border-strong);
+    box-shadow: 0 4px 0 var(--border-strong);
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--ink);
+    transition: all 0.13s ease;
+  }
+  .builder-tile.tailo-mode {
+    font-family: var(--font-tailo);
+    font-size: 21px;
+    color: var(--plum);
+  }
+  .builder-tile:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: var(--plum);
+    background: var(--plum-soft);
+  }
+  .builder-tile:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+  .builder-tile:disabled {
+    opacity: 0.25;
+    transform: scale(0.94);
+    box-shadow: none;
+    cursor: default;
+  }
+  .builder-tools {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* ===== GAME 5: Market Inspector (菜攤驗貨快判) ===== */
+  .inspect-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .crate-card {
+    background: var(--surface);
+    border: 2.5px solid var(--border-strong);
+    border-radius: 24px;
+    padding: 20px 24px 24px;
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .crate-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 18px;
+    align-items: center;
+    margin-top: 8px;
+  }
+  @media (max-width: 600px) {
+    .crate-grid { grid-template-columns: 1fr; }
+  }
+  .crate-art-box {
+    background: var(--bg);
+    border: 2px dashed var(--border-strong);
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .crate-art-box img {
+    width: 175px;
+    height: 175px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .crate-tag-box {
+    background: #FFFBF2;
+    border: 2.5px solid #E5C88B;
+    border-radius: 18px;
+    padding: 18px 16px;
+    box-shadow: inset 0 0 0 3px #FFF, 0 4px 0 #DFC07D;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .crate-tag-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #9A6612;
+    letter-spacing: 0.05em;
+  }
+  .crate-tag-hanzi {
+    font-size: clamp(32px, 4.5vw, 44px);
+    font-weight: 800;
+    color: #9E3B20;
+    line-height: 1.2;
+  }
+  .crate-tag-tailo {
+    font-family: var(--font-tailo);
+    font-size: clamp(24px, 3.4vw, 34px);
+    font-weight: 700;
+    color: var(--plum);
+    line-height: 1.35;
+  }
+  .judge-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .judge-btn {
+    padding: 18px 16px;
+    border-radius: 18px;
+    font-size: 21px;
+    font-weight: 800;
+    color: #FFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.13s ease;
+  }
+  .judge-btn .j-sub { font-size: 12.5px; opacity: 0.9; font-weight: 700; }
+  .judge-btn.yes-btn {
+    background: linear-gradient(180deg, #2D8A5E, #236E4A);
+    box-shadow: 0 5px 0 #174B32;
+  }
+  .judge-btn.no-btn {
+    background: linear-gradient(180deg, #DC5344, #BE3B2D);
+    box-shadow: 0 5px 0 #8A261B;
+  }
+  .judge-btn:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-2px); }
+  .judge-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+  .judge-btn:disabled { opacity: 0.65; cursor: default; }
+
+  /* ===== Almanac / Dictionary View ===== */
+  .almanac-toolbar {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-soft);
+  }
+  .almanac-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 16px;
+  }
+  .almanac-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+    position: relative;
+  }
+  .almanac-card:hover { transform: translateY(-2px); border-color: var(--green); }
+  .almanac-zoom-hint {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--green);
+    background: var(--green-soft);
+    padding: 2px 9px;
+    border-radius: 999px;
+    opacity: 0.85;
+    transition: opacity 0.15s ease;
+  }
+  .almanac-card:hover .almanac-zoom-hint { opacity: 1; }
+
+  /* ===== Almanac Zoom Flashcard Modal ===== */
+  .zoom-box {
+    background: var(--surface);
+    border: 2.5px solid var(--border-strong);
+    border-radius: 26px;
+    max-width: 560px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 22px 24px 20px;
+    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.28);
+    position: relative;
+    text-align: center;
+  }
+  .zoom-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .zoom-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .zoom-cat-chip {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .zoom-close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--border-strong);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: all 0.14s ease;
+  }
+  .zoom-close-btn:hover { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+
+  .zoom-art-wrap {
+    background: radial-gradient(circle, #FFFFFF 55%, #FAF6EE 100%);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 14px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .zoom-art-wrap img {
+    width: 215px;
+    height: 215px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .zoom-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+  .zoom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 16px;
+    transition: all 0.15s ease;
+  }
+  .zoom-row.primary-tw {
+    background: #FFF9F5;
+    border-color: #F0C7B8;
+  }
+  .zoom-row .z-val {
+    font-weight: 800;
+    text-align: right;
+  }
+  .zoom-row .z-val.hanzi {
+    font-size: 32px;
+    color: #9E3B20;
+    line-height: 1.2;
+  }
+  .zoom-row .z-val.tailo {
+    font-family: var(--font-tailo);
+    font-size: 25px;
+    color: var(--plum);
+    line-height: 1.35;
+  }
+  .zoom-row .z-val.zh {
+    font-size: 22px;
+    color: var(--ink);
+  }
+  .zoom-row.masked {
+    cursor: pointer;
+  }
+  .zoom-row.masked .z-val {
+    background: #DFD5C3;
+    color: transparent;
+    border-radius: 10px;
+    min-width: 140px;
+    padding: 2px 14px;
+    position: relative;
+    user-select: none;
+  }
+  .zoom-row.masked .z-val::after {
+    content: "👁️ 點此揭曉答案";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #5C4E3A;
+    font-size: 14px;
+    font-weight: 800;
+    font-family: var(--font-zh);
+  }
+  .zoom-note-box {
+    background: var(--green-soft);
+    border: 1.5px solid #C2E0CF;
+    border-radius: 14px;
+    padding: 11px 14px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--green-dark);
+    text-align: left;
+    line-height: 1.55;
+    margin-bottom: 16px;
+  }
+  .zoom-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .zoom-nav-btn {
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: 800;
+    background: var(--surface-soft);
+    border: 1.5px solid var(--border-strong);
+    box-shadow: 0 3px 0 var(--border-strong);
+    transition: all 0.13s ease;
+  }
+  .zoom-nav-btn:hover { background: var(--green-soft); border-color: var(--green); color: var(--green-dark); }
+  .zoom-nav-btn:active { transform: translateY(2px); box-shadow: none; }
+  .zoom-counter {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink-soft);
+  }
+
+  .pair-rule-note {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green-dark);
+    transition: color 0.2s ease;
+  }
+  .pair-rule-note.flash {
+    color: var(--orange);
+  }
+  .btn-pill.bgm-playing {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+    color: #8D5B0A;
+  }
+  .almanac-num {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    background: var(--bg);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .almanac-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .almanac-badge.core { background: var(--green-soft); color: var(--green-dark); }
+  .almanac-badge.extra { background: var(--gold-soft); color: #9A6612; }
+
+  .almanac-card img {
+    width: 122px;
+    height: 122px;
+    object-fit: contain;
+    margin-top: 14px;
+  }
+  .almanac-fields {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .almanac-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg);
+    border-radius: 9px;
+    padding: 5px 10px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .almanac-row .field-val {
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .almanac-row .field-val.tailo {
+    font-family: var(--font-tailo);
+    color: var(--plum);
+  }
+  .almanac-row .field-val.hanzi {
+    color: #9E3B20;
+  }
+  .almanac-row.masked .field-val {
+    background: #DFD5C3;
+    color: transparent;
+    border-radius: 6px;
+    min-width: 82px;
+    position: relative;
+    user-select: none;
+  }
+  .almanac-row.masked .field-val::after {
+    content: "點我揭曉";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #6B5D47;
+    font-size: 11.5px;
+    font-weight: 800;
+    font-family: var(--font-zh);
+  }
+  .almanac-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    margin-top: 2px;
+    text-align: left;
+    width: 100%;
+    padding: 6px 8px;
+    border-top: 1px dashed var(--border);
+  }
+
+  /* ===== Modal Summary ===== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 34, 28, 0.56);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 80;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 24px;
+    max-width: 620px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 26px 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+    text-align: center;
+  }
+  .stars-row {
+    font-size: 40px;
+    letter-spacing: 6px;
+    margin-bottom: 6px;
+  }
+  .modal-title {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 800;
+  }
+  .modal-sub {
+    margin: 0 0 18px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+  .summary-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .metric-box {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 8px;
+  }
+  .metric-box .m-val {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--green-dark);
+    display: block;
+  }
+  .metric-box .m-lbl {
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .review-list {
+    text-align: left;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 18px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .review-list-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    margin: 0 0 8px;
+  }
+  .review-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    background: #FFF;
+    margin-bottom: 6px;
+    border: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .review-item.missed {
+    border-color: #E7B3B3;
+    background: #FFF7F7;
+  }
+  .review-item img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    flex-shrink: 0;
+  }
+  .review-item .r-names {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    align-items: baseline;
+  }
+  .review-item .r-zh { font-weight: 800; }
+  .review-item .r-hanzi { font-weight: 800; color: #9E3B20; }
+  .review-item .r-tailo { font-family: var(--font-tailo); font-weight: 700; color: var(--plum); }
+  .review-item .miss-tag {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--red);
+    background: var(--red-soft);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .modal-actions .btn-play { width: auto; min-width: 148px; }
+  .btn-secondary {
+    padding: 12px 18px;
+    border-radius: 13px;
+    font-size: 15px;
+    font-weight: 800;
+    background: var(--bg-warm);
+    color: var(--ink);
+    border: 1.5px solid var(--border-strong);
+    box-shadow: 0 3px 0 var(--border-strong);
+  }
+  .btn-secondary:hover { background: #EAE0CC; }
+
+  /* Animations */
+  @keyframes matchPop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+  @keyframes popBounce {
+    0% { transform: scale(0.92); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shakeX {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-4px); }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="brand" id="btnBrandHome" title="回到首頁大廳">
+      <div class="brand-badge">🥬</div>
+      <div>
+        <div class="brand-title">菜市仔・台語蔬菜配對屋</div>
+        <div class="brand-sub">單人離線隨身碟版｜24 種台灣常見蔬菜</div>
+      </div>
+    </button>
+    <div class="top-actions">
+      <button class="btn-pill" id="btnNavAlmanac">📖 蔬菜圖鑑 (24)</button>
+      <button class="btn-pill bgm-playing" id="btnToggleBgm" title="切換 Kahoot 風格背景音樂">🎵 音樂：開</button>
+      <button class="btn-pill" id="btnToggleSound" title="切換遊戲答題音效">🔊 音效：開</button>
+      <button class="btn-pill" id="btnNavHome" style="display:none;">🏠 回大廳</button>
+    </div>
+  </div>
+</header>
+
+<main class="app-main">
+  <!-- ================= HOME VIEW ================= -->
+  <section id="view-home" class="view active">
+    <div class="hero-strip">
+      <div class="hero-text">
+        <h1>逛菜市場學台語，配對蔬菜真趣味！</h1>
+        <p>完整收錄 12 種必學蔬菜與 12 種台灣日常補充蔬菜，搭配 Kahoot 風格輕快背景音樂與 5 款單人互動遊戲，專注訓練「認識蔬菜圖片 × 台語漢字 × 臺羅拼音」！</p>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat-chip">
+          <span class="num" id="statTotalPlayed">0</span>
+          <span class="lbl">已完成場次</span>
+        </div>
+        <div class="hero-stat-chip">
+          <span class="num" id="statMastered">0 / 24</span>
+          <span class="lbl">已解鎖蔬菜</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="setup-card">
+      <div class="setup-grid">
+        <div>
+          <div class="setup-section-title"><span class="step-dot">1</span> 選擇蔬菜詞庫範圍</div>
+          <div class="seg-group" id="scopeSelector">
+            <button class="seg-btn selected" data-scope="core">原圖必備 <span class="sub-tag">12 種</span></button>
+            <button class="seg-btn" data-scope="extra">補充蔬菜 <span class="sub-tag">12 種</span></button>
+            <button class="seg-btn" data-scope="all">全部挑戰 <span class="sub-tag">24 種</span></button>
+          </div>
+          <p style="margin:10px 0 0; font-size:12.5px; color:var(--ink-soft);">
+            💡 建議先用「原圖必備 12 種」熟悉課本單字，再切換到「全部 24 種」進階挑戰！
+          </p>
+        </div>
+
+        <div>
+          <div class="setup-section-title"><span class="step-dot">2</span> 設定配對方式（四種元素自由選配）</div>
+          <div class="pair-builder">
+            <div class="pair-side">
+              <div class="pair-side-label">🅰️ 題目卡 / 左側顯示</div>
+              <div class="type-pills" id="typeASelector">
+                <button class="type-pill selected" data-type="img">🖼️ 圖片</button>
+                <button class="type-pill" data-type="zh">📝 中文 (華語)</button>
+                <button class="type-pill" data-type="hanzi">✍️ 台語漢字</button>
+                <button class="type-pill" data-type="tailo">🔤 臺羅拼音</button>
+              </div>
+            </div>
+            <button class="swap-btn" id="btnSwapTypes" title="對調題目與配對目標">⇄</button>
+            <div class="pair-side">
+              <div class="pair-side-label">🅱️ 配對卡 / 右側目標</div>
+              <div class="type-pills" id="typeBSelector">
+                <button class="type-pill" data-type="img">🖼️ 圖片</button>
+                <button class="type-pill" data-type="zh">📝 中文 (華語)</button>
+                <button class="type-pill selected" data-type="hanzi">✍️ 台語漢字</button>
+                <button class="type-pill" data-type="tailo">🔤 臺羅拼音</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="preset-row" id="presetRow">
+            <span class="preset-label">推薦組合：</span>
+            <button class="preset-chip active-preset" data-a="img" data-b="hanzi">⭐ 圖 ↔ 台語字</button>
+            <button class="preset-chip" data-a="img" data-b="tailo">⭐ 圖 ↔ 臺羅</button>
+            <button class="preset-chip" data-a="hanzi" data-b="tailo">台語字 ↔ 臺羅</button>
+            <button class="preset-chip" data-a="zh" data-b="hanzi">中文 ↔ 台語字</button>
+            <button class="preset-chip" data-a="zh" data-b="tailo">中文 ↔ 臺羅</button>
+          </div>
+          <div class="pair-rule-note" id="pairRuleNote">✨ 專注訓練台語與蔬菜圖片：每組配對皆至少包含「台語漢字」或「臺羅拼音」，避免純華語題目！</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="games-heading">
+      <h2>🎯 步驟 3：選擇一款單人遊戲開始挑戰（共 5 款玩法）</h2>
+      <div class="current-pair-summary" id="currentPairSummary">目前設定：原圖 12 種 ｜ 🖼️ 圖片 ↔ ✍️ 台語漢字</div>
+    </div>
+
+    <div class="game-cards-grid">
+      <!-- Game 1 -->
+      <div class="game-card">
+        <div>
+          <div class="game-card-top">
+            <div class="game-icon g1">🃏</div>
+            <div>
+              <h3>翻牌記憶配對</h3>
+              <div class="game-tag">菜市場翻翻樂・鍛鍊記憶力</div>
+            </div>
+          </div>
+          <p class="game-desc" style="margin-top:10px;">
+            翻開蓋起來的蔬菜卡，找出成對的題目與答案！每配對成功一組都會顯示四合一小知識，越少步數分數越高。
+          </p>
+        </div>
+        <div class="game-options">
+          <div class="opt-row">
+            <span>組數難度</span>
+            <select id="g1PairsSelect">
+              <option value="6">輕鬆（6 組 / 12 張）</option>
+              <option value="8" selected>標準（8 組 / 16 張）</option>
+              <option value="12">挑戰（12 組 / 24 張）</option>
+            </select>
+          </div>
+          <div class="opt-row">
+            <span>牌背雙色提示</span>
+            <label class="toggle-wrap">
+              <input type="checkbox" id="g1DualBack" checked />
+              <span>區分 A/B 牌背</span>
+            </label>
+          </div>
+        </div>
+        <div class="best-row">
+          <span>🏆 個人最佳紀錄</span>
+          <span id="bestG1">尚未挑戰</span>
+        </div>
+        <button class="btn-play" id="btnStartG1">▶ 開始翻牌配對</button>
+      </div>
+
+      <!-- Game 2 -->
+      <div class="game-card">
+        <div>
+          <div class="game-card-top">
+            <div class="game-icon g2">🔗</div>
+            <div>
+              <h3>連線配對挑戰</h3>
+              <div class="game-tag">菜籃牽線趣・分回合全制霸</div>
+            </div>
+          </div>
+          <p class="game-desc" style="margin-top:10px;">
+            點選左邊一張卡、再點右邊對應的卡，畫出漂亮彩線把蔬菜連起來！每回合 6 組，把選定詞庫全部清台過關。
+          </p>
+        </div>
+        <div class="game-options">
+          <div class="opt-row">
+            <span>每回合題數</span>
+            <select id="g2PerRoundSelect">
+              <option value="4">4 組 / 回合（大字好點）</option>
+              <option value="6" selected>6 組 / 回合（標準闖關）</option>
+            </select>
+          </div>
+          <div class="opt-row">
+            <span>過關模式</span>
+            <span style="color:var(--green-dark); font-size:12.5px;">自動分回合考完所選詞庫</span>
+          </div>
+        </div>
+        <div class="best-row">
+          <span>🏆 個人最佳紀錄</span>
+          <span id="bestG2">尚未挑戰</span>
+        </div>
+        <button class="btn-play orange" id="btnStartG2">▶ 開始連線配對</button>
+      </div>
+
+      <!-- Game 3 -->
+      <div class="game-card">
+        <div>
+          <div class="game-card-top">
+            <div class="game-icon g3">⚡</div>
+            <div>
+              <h3>限時快手點單</h3>
+              <div class="game-tag">菜攤神速反應・連擊衝高分</div>
+            </div>
+          </div>
+          <p class="game-desc" style="margin-top:10px;">
+            化身菜市場老闆！看客人點單的蔬菜，火速從下方選項卡點出正確配對，連續答對可觸發 Combo 加倍與時間獎勵！
+          </p>
+        </div>
+        <div class="game-options">
+          <div class="opt-row">
+            <span>玩法規則</span>
+            <select id="g3ModeSelect">
+              <option value="time60" selected>60 秒限時衝分</option>
+              <option value="quiz12">12 題精準測驗（3 顆心）</option>
+            </select>
+          </div>
+          <div class="opt-row">
+            <span>選項數量</span>
+            <select id="g3ChoiceCount">
+              <option value="4" selected>4 選 1（標準）</option>
+              <option value="6">6 選 1（高手）</option>
+            </select>
+          </div>
+          <div class="opt-row">
+            <span>🎲 台語圖片隨機出題</span>
+            <label class="toggle-wrap">
+              <input type="checkbox" id="g3MixToggle" />
+              <span>每題隨機換台語題型</span>
+            </label>
+          </div>
+        </div>
+        <div class="best-row">
+          <span>🏆 個人最佳紀錄</span>
+          <span id="bestG3">尚未挑戰</span>
+        </div>
+        <button class="btn-play gold" id="btnStartG3">▶ 開始快手點單</button>
+      </div>
+
+      <!-- Game 4: Taiwanese Word Builder -->
+      <div class="game-card wide-card">
+        <span class="new-ribbon">✨ 台語特訓</span>
+        <div>
+          <div class="game-card-top">
+            <div class="game-icon g4">🧩</div>
+            <div>
+              <h3>台語拼字高手</h3>
+              <div class="game-tag">看圖排排看・主動拼出台語漢字或臺羅音節</div>
+            </div>
+          </div>
+          <p class="game-desc" style="margin-top:10px;">
+            看到蔬菜插圖，從打亂的台語字磚或臺羅音節中依序點選，拼出正確的台語菜名！考驗真正記得怎麼寫、怎麼拼。
+          </p>
+        </div>
+        <div class="game-options">
+          <div class="opt-row">
+            <span>拼字目標</span>
+            <select id="g4TargetSelect">
+              <option value="hanzi" selected>✍️ 拼台語漢字（如：柑・仔・蜜）</option>
+              <option value="tailo">🔤 拼臺羅音節（如：kam-á-bi̍t）</option>
+              <option value="mix">🎲 漢字／臺羅隨機交替</option>
+            </select>
+          </div>
+          <div class="opt-row">
+            <span>中文輔助提示</span>
+            <label class="toggle-wrap">
+              <input type="checkbox" id="g4ShowZhHint" />
+              <span>顯示華語菜名（不勾則純看圖挑戰）</span>
+            </label>
+          </div>
+        </div>
+        <div class="best-row">
+          <span>🏆 個人最佳紀錄</span>
+          <span id="bestG4">尚未挑戰</span>
+        </div>
+        <button class="btn-play plum" id="btnStartG4">▶ 開始台語拼字</button>
+      </div>
+
+      <!-- Game 5: Market Inspector (True/False) -->
+      <div class="game-card wide-card">
+        <span class="new-ribbon">✨ Kahoot 是非快判</span>
+        <div>
+          <div class="game-card-top">
+            <div class="game-icon g5">📋</div>
+            <div>
+              <h3>菜攤驗貨快判</h3>
+              <div class="game-tag">對錯瞬間判斷・蔬菜圖片 × 台語標籤核對</div>
+            </div>
+          </div>
+          <p class="game-desc" style="margin-top:10px;">
+            化身菜市場品管員！核對每箱剛進貨的蔬菜圖片與箱上的台語標籤，貼對按「⭕ 正確上架」、貼錯按「❌ 退貨改正」！
+          </p>
+        </div>
+        <div class="game-options">
+          <div class="opt-row">
+            <span>玩法規則</span>
+            <select id="g5ModeSelect">
+              <option value="time60" selected>60 秒快手驗貨衝分</option>
+              <option value="quiz15">15 箱精準驗貨（3 顆心）</option>
+            </select>
+          </div>
+          <div class="opt-row">
+            <span>標籤文字</span>
+            <select id="g5LabelSelect">
+              <option value="both" selected>✍️ 台語漢字＋臺羅 隨機考</option>
+              <option value="hanzi">✍️ 只考台語漢字</option>
+              <option value="tailo">🔤 只考臺羅拼音</option>
+            </select>
+          </div>
+        </div>
+        <div class="best-row">
+          <span>🏆 個人最佳紀錄</span>
+          <span id="bestG5">尚未挑戰</span>
+        </div>
+        <button class="btn-play blue" id="btnStartG5">▶ 開始菜攤驗貨</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GAME 1: MEMORY VIEW ================= -->
+  <section id="view-g1" class="view">
+    <div class="game-hud">
+      <div class="hud-left">
+        <span class="hud-title">🃏 翻牌記憶配對</span>
+        <span class="hud-mode-badge" id="g1ModeBadge"></span>
+      </div>
+      <div class="hud-stats">
+        <div class="hud-stat">進度 <span class="val" id="g1Matched">0/8</span></div>
+        <div class="hud-stat">步數 <span class="val" id="g1Moves">0</span></div>
+        <div class="hud-stat" id="g1ComboBox">連擊 <span class="val" id="g1Combo">0</span></div>
+        <div class="hud-stat">⏱️ <span class="val" id="g1Time">00:00</span></div>
+        <button class="btn-pill" id="btnG1Restart">🔄 重新發牌</button>
+      </div>
+    </div>
+
+    <div class="knowledge-banner" id="g1Knowledge">
+      <span>💡 翻開兩張卡片，找出互相對應的蔬菜配對！</span>
+    </div>
+
+    <div class="memory-board cols-4" id="g1Board"></div>
+  </section>
+
+  <!-- ================= GAME 2: CONNECT VIEW ================= -->
+  <section id="view-g2" class="view">
+    <div class="game-hud">
+      <div class="hud-left">
+        <span class="hud-title">🔗 連線配對挑戰</span>
+        <span class="hud-mode-badge" id="g2ModeBadge"></span>
+      </div>
+      <div class="hud-stats">
+        <div class="hud-stat">回合 <span class="val" id="g2RoundText">1/2</span></div>
+        <div class="hud-stat">答對 <span class="val" id="g2Score">0</span></div>
+        <div class="hud-stat">失誤 <span class="val" id="g2Mistakes">0</span></div>
+        <div class="hud-stat">⏱️ <span class="val" id="g2Time">00:00</span></div>
+        <button class="btn-pill" id="btnG2Restart">🔄 重玩</button>
+      </div>
+    </div>
+
+    <div class="round-progress-bar" id="g2RoundPips"></div>
+
+    <div class="knowledge-banner" id="g2Knowledge">
+      <span>💡 先點選左邊一張卡片，再點選右邊對應的蔬菜卡片，即可完成連線！</span>
+    </div>
+
+    <div class="connect-stage" id="g2Stage">
+      <svg class="connect-svg" id="g2Svg"></svg>
+      <div class="connect-cols">
+        <div class="connect-col" id="g2LeftCol"></div>
+        <div></div>
+        <div class="connect-col" id="g2RightCol"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GAME 3: SPEED QUIZ VIEW ================= -->
+  <section id="view-g3" class="view">
+    <div class="game-hud">
+      <div class="hud-left">
+        <span class="hud-title">⚡ 限時快手點單</span>
+        <span class="hud-mode-badge" id="g3ModeBadge"></span>
+      </div>
+      <div class="hud-stats">
+        <div class="hud-stat">分數 <span class="val" id="g3Score">0</span></div>
+        <div class="hud-stat" id="g3ComboBox">連擊 <span class="val" id="g3Combo">0</span></div>
+        <div class="hud-stat" id="g3ExtraStat">⏱️ <span class="val" id="g3TimerText">60s</span></div>
+        <button class="btn-pill" id="btnG3Restart">🔄 重來</button>
+      </div>
+    </div>
+
+    <div class="speed-wrap">
+      <div class="timer-track" id="g3TimerTrack">
+        <div class="timer-fill" id="g3TimerFill"></div>
+      </div>
+
+      <div class="order-ticket">
+        <div class="ticket-header">
+          <span class="type-chip" id="g3PromptChip"></span>
+          <span class="ticket-prompt-hint" id="g3PromptHint"></span>
+        </div>
+        <div class="ticket-body" id="g3PromptBody"></div>
+      </div>
+
+      <div class="speed-options" id="g3Options"></div>
+
+      <div class="speed-feedback-bar" id="g3Feedback">
+        <span>⌨️ 小技巧：也可以直接按鍵盤數字鍵 1～4（或 1～6）快速作答喔！</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GAME 4: WORD BUILDER VIEW ================= -->
+  <section id="view-g4" class="view">
+    <div class="game-hud">
+      <div class="hud-left">
+        <span class="hud-title">🧩 台語拼字高手</span>
+        <span class="hud-mode-badge" id="g4ModeBadge"></span>
+      </div>
+      <div class="hud-stats">
+        <div class="hud-stat">題數 <span class="val" id="g4Progress">1/10</span></div>
+        <div class="hud-stat">分數 <span class="val" id="g4Score">0</span></div>
+        <div class="hud-stat" id="g4ComboBox">連擊 <span class="val" id="g4Combo">0</span></div>
+        <button class="btn-pill" id="btnG4Restart">🔄 重來</button>
+      </div>
+    </div>
+
+    <div class="builder-wrap">
+      <div class="builder-card">
+        <div class="ticket-header">
+          <span class="type-chip" id="g4PromptChip"></span>
+          <span class="ticket-prompt-hint" id="g4PromptHint"></span>
+        </div>
+        <img class="builder-art" id="g4Img" src="" alt="" />
+        <div id="g4ZhHintWrap" style="min-height:30px;"></div>
+        <div class="builder-slots" id="g4Slots"></div>
+        <div class="builder-tiles" id="g4Tiles"></div>
+        <div class="builder-tools">
+          <button class="btn-pill" id="btnG4Clear">↩️ 清除重拼</button>
+          <button class="btn-pill" id="btnG4Hint">💡 提示一格</button>
+        </div>
+      </div>
+      <div class="speed-feedback-bar" id="g4Feedback" style="margin-top:14px;">
+        <span>💡 依序點選上方字磚拼出正確台語；點已填入的空格可以把字退回喔！</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GAME 5: MARKET INSPECTOR VIEW ================= -->
+  <section id="view-g5" class="view">
+    <div class="game-hud">
+      <div class="hud-left">
+        <span class="hud-title">📋 菜攤驗貨快判</span>
+        <span class="hud-mode-badge" id="g5ModeBadge"></span>
+      </div>
+      <div class="hud-stats">
+        <div class="hud-stat">分數 <span class="val" id="g5Score">0</span></div>
+        <div class="hud-stat" id="g5ComboBox">連擊 <span class="val" id="g5Combo">0</span></div>
+        <div class="hud-stat" id="g5ExtraStat">⏱️ <span class="val">60s</span></div>
+        <button class="btn-pill" id="btnG5Restart">🔄 重來</button>
+      </div>
+    </div>
+
+    <div class="inspect-wrap">
+      <div class="timer-track" id="g5TimerTrack">
+        <div class="timer-fill" id="g5TimerFill"></div>
+      </div>
+
+      <div class="crate-card">
+        <div class="ticket-header">
+          <span class="type-chip img">📦 今日進貨蔬菜箱</span>
+          <span class="ticket-prompt-hint">圖片跟箱上的台語標籤「有對起來」嗎？</span>
+        </div>
+        <div class="crate-grid">
+          <div class="crate-art-box">
+            <img id="g5Img" src="" alt="" />
+          </div>
+          <div class="crate-tag-box">
+            <div class="crate-tag-title" id="g5TagType">🏷️ 箱上台語標籤</div>
+            <div id="g5TagValue"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="judge-btns">
+        <button class="judge-btn yes-btn" id="btnG5True">
+          <span>⭕ 正確上架</span>
+          <span class="j-sub">貼對了！（快捷鍵 ← 或 O）</span>
+        </button>
+        <button class="judge-btn no-btn" id="btnG5False">
+          <span>❌ 貼錯退貨</span>
+          <span class="j-sub">貼錯了！（快捷鍵 → 或 X）</span>
+        </button>
+      </div>
+
+      <div class="speed-feedback-bar" id="g5Feedback" style="margin-top:14px;">
+        <span>👀 仔細核對蔬菜圖片與台語標籤，貼對按綠鍵、貼錯按紅鍵！</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ALMANAC / STUDY VIEW ================= -->
+  <section id="view-almanac" class="view">
+    <div class="almanac-toolbar">
+      <div class="seg-group" id="almanacFilterGroup">
+        <button class="seg-btn selected" data-filter="all">全部 24 種</button>
+        <button class="seg-btn" data-filter="core">原圖必備 12 種</button>
+        <button class="seg-btn" data-filter="extra">補充蔬菜 12 種</button>
+      </div>
+      <div class="seg-group" id="almanacMaskGroup">
+        <span style="font-size:13px; font-weight:800; color:var(--ink-soft); align-self:center;">自測遮罩：</span>
+        <button class="seg-btn selected" data-mask="none">全部顯示</button>
+        <button class="seg-btn" data-mask="hanzi">遮台語漢字</button>
+        <button class="seg-btn" data-mask="tailo">遮臺羅拼音</button>
+        <button class="seg-btn" data-mask="zh">遮中文</button>
+      </div>
+    </div>
+    <p style="margin:0 0 14px; font-size:13px; color:var(--ink-soft); font-weight:700;">
+      💡 點擊任一張蔬菜卡可「<b>放大檢視大字圖卡</b>」（可用鍵盤 ← → 切換）；開啟「自測遮罩」後，點擊遮罩處或放大卡內即可揭曉答案！
+    </p>
+    <div class="almanac-grid" id="almanacGrid"></div>
+  </section>
+</main>
+
+<!-- ================= ALMANAC ZOOM MODAL ================= -->
+<div class="modal-backdrop" id="almanacModal">
+  <div class="zoom-box" id="almanacZoomBox">
+    <div class="zoom-header">
+      <div class="zoom-badges" id="zoomBadges"></div>
+      <button class="zoom-close-btn" id="btnZoomClose" title="關閉放大視窗 (Esc)">✕</button>
+    </div>
+    <div class="zoom-art-wrap">
+      <img id="zoomImg" src="" alt="" />
+    </div>
+    <div class="zoom-fields" id="zoomFields"></div>
+    <div class="zoom-note-box" id="zoomNote"></div>
+    <div class="zoom-nav">
+      <button class="zoom-nav-btn" id="btnZoomPrev">◀ 上一個</button>
+      <span class="zoom-counter" id="zoomCounter">1 / 24</span>
+      <button class="zoom-nav-btn" id="btnZoomNext">下一個 ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= RESULT MODAL ================= -->
+<div class="modal-backdrop" id="resultModal">
+  <div class="modal-box">
+    <div class="stars-row" id="resStars">⭐⭐⭐</div>
+    <h2 class="modal-title" id="resTitle">太厲害了！</h2>
+    <p class="modal-sub" id="resSub"></p>
+    <div class="summary-metrics" id="resMetrics"></div>
+    <div class="review-list" id="resReviewList"></div>
+    <div class="modal-actions">
+      <button class="btn-play" id="btnResReplay">🔄 再玩一次</button>
+      <button class="btn-secondary" id="btnResHome">🏠 回首頁換玩法</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ====== EMBEDDED DATA (100% OFFLINE PORTABLE) ====== */
+const VOCAB_DATA = /*__VOCAB_JSON__*/[];
+const VEG_IMAGES = /*__VEG_IMAGES_JSON__*/{};
+
+const TYPE_META = {
+  img:   { label: '🖼️ 圖片',     short: '圖片',     cls: 'img' },
+  zh:    { label: '📝 中文',     short: '中文',     cls: 'zh' },
+  hanzi: { label: '✍️ 台語漢字', short: '台語漢字', cls: 'hanzi' },
+  tailo: { label: '🔤 臺羅拼音', short: '臺羅',     cls: 'tailo' }
+};
+
+/* ====== SAFE LOCAL STORAGE ====== */
+const STORAGE_KEY = 'tw_veggie_match_usb_v1';
+function loadStats() {
+  const fallback = { played: 0, mastered: [], bestG1: null, bestG2: null, bestG3: null, bestG4: null, bestG5: null };
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return Object.assign(fallback, parsed);
+  } catch (e) {
+    return fallback;
+  }
+}
+function saveStats(stats) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+  } catch (e) { /* Ignore file:// storage restrictions gracefully */ }
+}
+
+/* ====== OFFLINE KAHOOT-STYLE AUDIO ENGINE (BGM + MULTI-LAYER SFX) ====== */
+const SoundFX = {
+  enabled: true,      // Game SFX toggle
+  bgmEnabled: true,   // Background music toggle
+  ctx: null,
+  bgmMode: 'lobby',   // 'lobby' | 'play' | 'rush' | 'stop'
+  bgmTimer: null,
+  step: 0,
+  noiseBuf: null,
+
+  ensure() {
+    try {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        this.ctx = new AC();
+      }
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+      return this.ctx;
+    } catch (e) { return null; }
+  },
+
+  unlock() {
+    const ctx = this.ensure();
+    if (ctx && this.bgmEnabled && this.bgmMode !== 'stop' && !this.bgmTimer) {
+      this._startSequencer();
+    }
+  },
+
+  getNoiseBuffer(ctx) {
+    if (this.noiseBuf) return this.noiseBuf;
+    const len = ctx.sampleRate * 0.25;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    this.noiseBuf = buf;
+    return buf;
+  },
+
+  /* --- Synth Building Blocks --- */
+  playNote(freq, dur, { type = 'triangle', vol = 0.12, delay = 0, attack = 0.008, slideTo = null } = {}) {
+    const ctx = this.ensure();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (slideTo) {
+      osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+    }
+    gain.gain.setValueAtTime(0.0008, now);
+    gain.gain.linearRampToValueAtTime(vol, now + attack);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.03);
+  },
+
+  playKick(vol = 0.16, delay = 0) {
+    const ctx = this.ensure();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(145, now);
+    osc.frequency.exponentialRampToValueAtTime(44, now + 0.11);
+    gain.gain.setValueAtTime(vol, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.15);
+  },
+
+  playHat(vol = 0.035, open = false, delay = 0) {
+    const ctx = this.ensure();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const src = ctx.createBufferSource();
+    src.buffer = this.getNoiseBuffer(ctx);
+    const hp = ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 6800;
+    const gain = ctx.createGain();
+    const dur = open ? 0.11 : 0.04;
+    gain.gain.setValueAtTime(vol, now);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+    src.connect(hp);
+    hp.connect(gain);
+    gain.connect(ctx.destination);
+    src.start(now);
+    src.stop(now + dur + 0.02);
+  },
+
+  playClap(vol = 0.06, delay = 0) {
+    const ctx = this.ensure();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const src = ctx.createBufferSource();
+    src.buffer = this.getNoiseBuffer(ctx);
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 1850;
+    bp.Q.value = 1.2;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(vol, now);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.09);
+    src.connect(bp);
+    bp.connect(gain);
+    gain.connect(ctx.destination);
+    src.start(now);
+    src.stop(now + 0.11);
+  },
+
+  /* --- Kahoot-style Dynamic BGM Sequencer --- */
+  setBgmMode(mode) {
+    if (this.bgmMode === mode && this.bgmTimer) return;
+    this.bgmMode = mode;
+    if (mode === 'stop' || !this.bgmEnabled) {
+      this._stopSequencer();
+      return;
+    }
+    this._stopSequencer();
+    if (this.ctx && this.ctx.state === 'running') {
+      this._startSequencer();
+    }
+  },
+
+  _stopSequencer() {
+    if (this.bgmTimer) {
+      clearInterval(this.bgmTimer);
+      this.bgmTimer = null;
+    }
+  },
+
+  _startSequencer() {
+    this._stopSequencer();
+    if (!this.bgmEnabled || this.bgmMode === 'stop') return;
+    // 8th-note step duration based on mode
+    const bpm = this.bgmMode === 'rush' ? 148 : this.bgmMode === 'play' ? 128 : 112;
+    const stepMs = Math.round((60000 / bpm) / 2);
+
+    // 32-step (4-bar) joyful Kahoot-inspired loops in C major
+    // Bass roots: C - Am - F - G (each bar = 8 eighth-notes)
+    const bassLobby = [
+      130.81, 0, 196.00, 0, 130.81, 0, 196.00, 164.81,
+      110.00, 0, 164.81, 0, 110.00, 0, 164.81, 146.83,
+      174.61, 0, 130.81, 0, 174.61, 0, 130.81, 146.83,
+      196.00, 0, 146.83, 0, 196.00, 174.61, 164.81, 146.83
+    ];
+    const leadLobby = [
+      523.25, 0, 659.25, 587.33, 523.25, 0, 392.00, 0,
+      440.00, 0, 523.25, 659.25, 587.33, 0, 523.25, 0,
+      349.23, 0, 440.00, 523.25, 659.25, 0, 587.33, 523.25,
+      587.33, 0, 659.25, 783.99, 659.25, 587.33, 523.25, 0
+    ];
+
+    // Iconic pumping octave Kahoot-style quiz groove!
+    const bassPlay = [
+      130.81, 261.63, 130.81, 261.63, 130.81, 261.63, 196.00, 261.63,
+      110.00, 220.00, 110.00, 220.00, 110.00, 220.00, 164.81, 220.00,
+      174.61, 349.23, 174.61, 349.23, 174.61, 349.23, 130.81, 261.63,
+      196.00, 392.00, 196.00, 392.00, 196.00, 392.00, 246.94, 293.66
+    ];
+    const leadPlay = [
+      523.25, 0, 523.25, 659.25, 783.99, 0, 659.25, 587.33,
+      523.25, 0, 440.00, 523.25, 659.25, 0, 523.25, 0,
+      698.46, 0, 659.25, 587.33, 523.25, 0, 440.00, 523.25,
+      587.33, 659.25, 783.99, 0, 880.00, 783.99, 659.25, 587.33
+    ];
+
+    this.bgmTimer = setInterval(() => {
+      if (!this.bgmEnabled || document.hidden) return;
+      const ctx = this.ctx;
+      if (!ctx || ctx.state !== 'running') return;
+
+      const s = this.step % 32;
+      this.step++;
+
+      if (this.bgmMode === 'lobby') {
+        if (s % 4 === 0) this.playKick(0.11);
+        if (s % 4 === 2) this.playHat(0.025, false);
+        if (s % 8 === 4) this.playClap(0.035);
+        const b = bassLobby[s];
+        if (b) this.playNote(b, 0.24, { type: 'sine', vol: 0.085 });
+        const m = leadLobby[s];
+        if (m) this.playNote(m, 0.18, { type: 'triangle', vol: 0.055 });
+      } else {
+        // 'play' or 'rush'
+        const isRush = this.bgmMode === 'rush';
+        if (s % 4 === 0) this.playKick(isRush ? 0.15 : 0.13);
+        if (s % 4 === 2) this.playClap(isRush ? 0.055 : 0.045);
+        if (isRush || s % 2 === 1) this.playHat(isRush ? 0.032 : 0.024, s % 8 === 7);
+
+        const b = bassPlay[s];
+        if (b) {
+          this.playNote(b, 0.15, { type: 'triangle', vol: 0.08 });
+        }
+        const m = leadPlay[s];
+        if (m) {
+          const pitch = isRush ? m * 1.12246 : m; // lift 1 whole tone in rush mode for excitement!
+          this.playNote(pitch, 0.14, { type: 'square', vol: 0.028 });
+          this.playNote(pitch, 0.17, { type: 'triangle', vol: 0.055 });
+        }
+      }
+    }, stepMs);
+  },
+
+  /* --- Rich Multi-Layered Game SFX --- */
+  flip() {
+    this.unlock();
+    if (!this.enabled) return;
+    this.playNote(390, 0.065, { type: 'triangle', vol: 0.11, slideTo: 540 });
+  },
+
+  select() {
+    this.unlock();
+    if (!this.enabled) return;
+    this.playNote(520, 0.065, { type: 'sine', vol: 0.10, slideTo: 620 });
+  },
+
+  match(combo = 1) {
+    this.unlock();
+    if (!this.enabled) return;
+    // Escalate pitch joyfully with combo!
+    const semitones = Math.min(combo - 1, 7);
+    const mult = Math.pow(2, semitones / 12);
+    this.playNote(523.25 * mult, 0.11, { type: 'triangle', vol: 0.15, delay: 0 });
+    this.playNote(659.25 * mult, 0.12, { type: 'triangle', vol: 0.15, delay: 0.06 });
+    this.playNote(783.99 * mult, 0.18, { type: 'triangle', vol: 0.16, delay: 0.12 });
+    if (combo >= 3) {
+      // Extra Kahoot sparkle chime on combo streaks!
+      this.playNote(1046.5 * mult, 0.24, { type: 'sine', vol: 0.13, delay: 0.17 });
+    }
+  },
+
+  wrong() {
+    this.unlock();
+    if (!this.enabled) return;
+    this.playNote(310, 0.15, { type: 'sawtooth', vol: 0.075, delay: 0, slideTo: 245 });
+    this.playNote(235, 0.22, { type: 'sawtooth', vol: 0.075, delay: 0.12, slideTo: 165 });
+  },
+
+  tick(urgent = false) {
+    if (!this.enabled) return;
+    this.playNote(urgent ? 980 : 760, 0.045, { type: 'triangle', vol: urgent ? 0.12 : 0.08 });
+  },
+
+  roundClear() {
+    if (!this.enabled) return;
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((n, i) => {
+      this.playNote(n, 0.18, { type: 'triangle', vol: 0.14, delay: i * 0.07 });
+    });
+  },
+
+  win(stars = 3) {
+    if (!this.enabled) return;
+    // Festive Kahoot-style victory fanfare
+    const melody = [
+      { f: 523.25, d: 0.13, t: 0.00 },
+      { f: 659.25, d: 0.13, t: 0.10 },
+      { f: 783.99, d: 0.14, t: 0.20 },
+      { f: 1046.5, d: 0.36, t: 0.32 }
+    ];
+    melody.forEach(n => {
+      this.playNote(n.f, n.d, { type: 'triangle', vol: 0.16, delay: n.t });
+      this.playNote(n.f * 0.5, n.d, { type: 'sine', vol: 0.10, delay: n.t });
+    });
+    if (stars >= 3) {
+      // Sparkling high bell triad!
+      [1318.5, 1567.98, 2093.0].forEach((f, i) => {
+        this.playNote(f, 0.25, { type: 'sine', vol: 0.10, delay: 0.44 + i * 0.065 });
+      });
+    }
+  }
+};
+
+// Auto-unlock audio & start Kahoot lobby groove cleanly on first user interaction
+function handleFirstGesture() {
+  SoundFX.unlock();
+  window.removeEventListener('pointerdown', handleFirstGesture);
+  window.removeEventListener('keydown', handleFirstGesture);
+}
+window.addEventListener('pointerdown', handleFirstGesture);
+window.addEventListener('keydown', handleFirstGesture);
+
+document.addEventListener('visibilitychange', () => {
+  if (!SoundFX.ctx) return;
+  if (document.hidden) {
+    SoundFX.ctx.suspend().catch(() => {});
+  } else if (SoundFX.bgmEnabled) {
+    SoundFX.ctx.resume().catch(() => {});
+  }
+});
+
+/* ====== APP STATE ====== */
+const state = {
+  view: 'home',
+  scope: 'core', // 'core' | 'extra' | 'all'
+  typeA: 'img',
+  typeB: 'hanzi',
+  stats: loadStats(),
+  activeGame: null,
+  timerInterval: null
+};
+
+/* ====== HELPERS ====== */
+function getPool() {
+  if (state.scope === 'core') return VOCAB_DATA.filter(v => v.group === 'core');
+  if (state.scope === 'extra') return VOCAB_DATA.filter(v => v.group === 'extra');
+  return [...VOCAB_DATA];
+}
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+function stopTimers() {
+  if (state.timerInterval) {
+    clearInterval(state.timerInterval);
+    state.timerInterval = null;
+  }
+}
+function markMastered(vegId) {
+  if (!state.stats.mastered.includes(vegId)) {
+    state.stats.mastered.push(vegId);
+    saveStats(state.stats);
+  }
+}
+function renderCardContentHTML(veg, type) {
+  if (type === 'img') {
+    return `<img class="card-img" src="${VEG_IMAGES[veg.id]}" alt="${veg.zh}" draggable="false" />`;
+  }
+  if (type === 'zh') {
+    return `<div class="card-text-zh">${veg.zh}</div>`;
+  }
+  if (type === 'hanzi') {
+    return `<div class="card-text-hanzi">${veg.hanzi}</div>`;
+  }
+  return `<div class="card-text-tailo">${veg.tailo}</div>`;
+}
+function scopeName() {
+  if (state.scope === 'core') return '原圖 12 種';
+  if (state.scope === 'extra') return '補充 12 種';
+  return '全部 24 種';
+}
+
+/* ====== NAVIGATION & HOME UI ====== */
+function isTaiwaneseType(t) { return t === 'hanzi' || t === 'tailo'; }
+
+function enforceTaiwanesePair(changedSide) {
+  // Always guarantee at least one side is Taiwanese (hanzi or tailo) — never pure Mandarin/Image!
+  if (!isTaiwaneseType(state.typeA) && !isTaiwaneseType(state.typeB)) {
+    if (changedSide === 'A') {
+      state.typeB = 'hanzi';
+    } else {
+      state.typeA = 'hanzi';
+    }
+    const noteEl = document.getElementById('pairRuleNote');
+    if (noteEl) {
+      noteEl.classList.add('flash');
+      noteEl.textContent = '💡 已自動搭配「台語漢字」：每組配對須至少含一種台語（漢字或臺羅），避免純華語題目！';
+      setTimeout(() => noteEl.classList.remove('flash'), 1600);
+    }
+  }
+}
+
+function showView(viewName) {
+  stopTimers();
+  state.view = viewName;
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + viewName).classList.add('active');
+  document.getElementById('btnNavHome').style.display = (viewName === 'home') ? 'none' : 'inline-flex';
+  document.getElementById('btnNavAlmanac').classList.toggle('active-btn', viewName === 'almanac');
+  if (viewName === 'home' || viewName === 'almanac') {
+    SoundFX.setBgmMode('lobby');
+  } else {
+    SoundFX.setBgmMode('play');
+  }
+  if (viewName === 'home') updateHomeUI();
+  if (viewName === 'almanac') renderAlmanac();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateHomeUI() {
+  document.getElementById('statTotalPlayed').textContent = state.stats.played;
+  document.getElementById('statMastered').textContent = `${state.stats.mastered.length} / ${VOCAB_DATA.length}`;
+  document.getElementById('bestG1').textContent = state.stats.bestG1
+    ? `${state.stats.bestG1.score} 分（${state.stats.bestG1.moves} 步）`
+    : '尚未挑戰';
+  document.getElementById('bestG2').textContent = state.stats.bestG2
+    ? `${state.stats.bestG2.accuracy}% 正確率（${formatTime(state.stats.bestG2.time)}）`
+    : '尚未挑戰';
+  document.getElementById('bestG3').textContent = state.stats.bestG3
+    ? `${state.stats.bestG3.score} 分（最高 ${state.stats.bestG3.maxCombo} 連擊）`
+    : '尚未挑戰';
+  document.getElementById('bestG4').textContent = state.stats.bestG4
+    ? `${state.stats.bestG4.score} 分（${state.stats.bestG4.accuracy}% 正確率）`
+    : '尚未挑戰';
+  document.getElementById('bestG5').textContent = state.stats.bestG5
+    ? `${state.stats.bestG5.score} 分（最高 ${state.stats.bestG5.maxCombo} 連擊）`
+    : '尚未挑戰';
+
+  document.getElementById('currentPairSummary').textContent =
+    `目前設定：${scopeName()} ｜ ${TYPE_META[state.typeA].label} ↔ ${TYPE_META[state.typeB].label}`;
+
+  // Update active states for type selectors & presets
+  document.querySelectorAll('#typeASelector .type-pill').forEach(btn => {
+    btn.classList.toggle('selected', btn.dataset.type === state.typeA);
+  });
+  document.querySelectorAll('#typeBSelector .type-pill').forEach(btn => {
+    btn.classList.toggle('selected', btn.dataset.type === state.typeB);
+  });
+  document.querySelectorAll('#presetRow .preset-chip').forEach(btn => {
+    const match = (btn.dataset.a === state.typeA && btn.dataset.b === state.typeB) ||
+                  (btn.dataset.a === state.typeB && btn.dataset.b === state.typeA);
+    btn.classList.toggle('active-preset', match);
+  });
+}
+
+/* Setup controls listeners */
+document.querySelectorAll('#scopeSelector .seg-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    SoundFX.select();
+    state.scope = btn.dataset.scope;
+    document.querySelectorAll('#scopeSelector .seg-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    updateHomeUI();
+  });
+});
+
+document.querySelectorAll('#typeASelector .type-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    SoundFX.select();
+    const chosen = btn.dataset.type;
+    if (chosen === state.typeB) state.typeB = state.typeA;
+    state.typeA = chosen;
+    enforceTaiwanesePair('A');
+    updateHomeUI();
+  });
+});
+
+document.querySelectorAll('#typeBSelector .type-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    SoundFX.select();
+    const chosen = btn.dataset.type;
+    if (chosen === state.typeA) state.typeA = state.typeB;
+    state.typeB = chosen;
+    enforceTaiwanesePair('B');
+    updateHomeUI();
+  });
+});
+
+document.getElementById('btnSwapTypes').addEventListener('click', () => {
+  SoundFX.select();
+  [state.typeA, state.typeB] = [state.typeB, state.typeA];
+  updateHomeUI();
+});
+
+document.querySelectorAll('#presetRow .preset-chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    SoundFX.select();
+    state.typeA = btn.dataset.a;
+    state.typeB = btn.dataset.b;
+    updateHomeUI();
+  });
+});
+
+document.getElementById('btnBrandHome').addEventListener('click', () => showView('home'));
+document.getElementById('btnNavHome').addEventListener('click', () => showView('home'));
+document.getElementById('btnNavAlmanac').addEventListener('click', () => {
+  SoundFX.select();
+  showView(state.view === 'almanac' ? 'home' : 'almanac');
+});
+document.getElementById('btnToggleBgm').addEventListener('click', () => {
+  SoundFX.bgmEnabled = !SoundFX.bgmEnabled;
+  const btn = document.getElementById('btnToggleBgm');
+  btn.textContent = SoundFX.bgmEnabled ? '🎵 音樂：開' : '🔇 音樂：關';
+  btn.classList.toggle('bgm-playing', SoundFX.bgmEnabled);
+  if (SoundFX.bgmEnabled) {
+    SoundFX.unlock();
+    SoundFX.setBgmMode((state.view === 'home' || state.view === 'almanac') ? 'lobby' : 'play');
+  } else {
+    SoundFX._stopSequencer();
+  }
+});
+document.getElementById('btnToggleSound').addEventListener('click', () => {
+  SoundFX.enabled = !SoundFX.enabled;
+  document.getElementById('btnToggleSound').textContent = SoundFX.enabled ? '🔊 音效：開' : '🔇 音效：關';
+  if (SoundFX.enabled) SoundFX.select();
+});
+
+/* ====== RESULT MODAL ====== */
+function openResultModal({ stars, title, sub, metrics, reviewVegs, missedIds, onReplay }) {
+  SoundFX.setBgmMode('lobby');
+  SoundFX.win(stars);
+  state.stats.played += 1;
+  saveStats(state.stats);
+
+  document.getElementById('resStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+  document.getElementById('resTitle').textContent = title;
+  document.getElementById('resSub').textContent = sub;
+
+  const mHtml = metrics.map(m => `
+    <div class="metric-box">
+      <span class="m-val">${m.value}</span>
+      <span class="m-lbl">${m.label}</span>
+    </div>
+  `).join('');
+  document.getElementById('resMetrics').innerHTML = mHtml;
+
+  // Deduplicate review veggies and put missed ones first
+  const seen = new Set();
+  const uniqueVegs = [];
+  reviewVegs.forEach(v => {
+    if (!seen.has(v.id)) { seen.add(v.id); uniqueVegs.push(v); }
+  });
+  const missedSet = new Set(missedIds || []);
+  uniqueVegs.sort((a, b) => (missedSet.has(b.id) ? 1 : 0) - (missedSet.has(a.id) ? 1 : 0));
+
+  const listHtml = `
+    <div class="review-list-title">📋 本局蔬菜四合一複習清單（共 ${uniqueVegs.length} 種）</div>
+    ${uniqueVegs.map(v => `
+      <div class="review-item ${missedSet.has(v.id) ? 'missed' : ''}">
+        <img src="${VEG_IMAGES[v.id]}" alt="${v.zh}" />
+        <div class="r-names">
+          <span class="r-zh">${v.zh}</span>
+          <span class="r-hanzi">${v.hanzi}</span>
+          <span class="r-tailo">${v.tailo}</span>
+        </div>
+        ${missedSet.has(v.id) ? '<span class="miss-tag">再多看一眼</span>' : ''}
+      </div>
+    `).join('')}
+  `;
+  document.getElementById('resReviewList').innerHTML = listHtml;
+
+  const modal = document.getElementById('resultModal');
+  modal.classList.add('open');
+
+  document.getElementById('btnResReplay').onclick = () => {
+    modal.classList.remove('open');
+    onReplay();
+  };
+  document.getElementById('btnResHome').onclick = () => {
+    modal.classList.remove('open');
+    showView('home');
+  };
+}
+
+/* ================================================================
+   GAME 1: MEMORY FLIP (翻牌記憶配對)
+================================================================ */
+let g1 = null;
+
+function startGame1() {
+  showView('g1');
+  const pool = getPool();
+  const requestedPairs = parseInt(document.getElementById('g1PairsSelect').value, 10);
+  const pairCount = Math.min(requestedPairs, pool.length);
+  const dualBack = document.getElementById('g1DualBack').checked;
+
+  const chosen = shuffle(pool).slice(0, pairCount);
+  const deck = [];
+  chosen.forEach(v => {
+    deck.push({ uid: `${v.id}-A`, veg: v, side: 'A', type: state.typeA, matched: false });
+    deck.push({ uid: `${v.id}-B`, veg: v, side: 'B', type: state.typeB, matched: false });
+  });
+
+  g1 = {
+    cards: shuffle(deck),
+    chosenVegs: chosen,
+    pairCount,
+    dualBack,
+    flipped: [],
+    lock: false,
+    matchedPairs: 0,
+    moves: 0,
+    combo: 0,
+    maxCombo: 0,
+    score: 0,
+    seconds: 0,
+    missedIds: []
+  };
+
+  document.getElementById('g1ModeBadge').textContent =
+    `${scopeName()} ｜ ${TYPE_META[state.typeA].short} ↔ ${TYPE_META[state.typeB].short}`;
+  document.getElementById('g1Matched').textContent = `0/${pairCount}`;
+  document.getElementById('g1Moves').textContent = '0';
+  document.getElementById('g1Combo').textContent = '0';
+  document.getElementById('g1Time').textContent = '00:00';
+  const kb = document.getElementById('g1Knowledge');
+  kb.className = 'knowledge-banner';
+  kb.innerHTML = `<span>💡 翻開兩張卡片，將 <b>${TYPE_META[state.typeA].short}</b> 與 <b>${TYPE_META[state.typeB].short}</b> 配對起來！</span>`;
+
+  const board = document.getElementById('g1Board');
+  board.className = 'memory-board ' + (pairCount >= 10 ? 'cols-6' : 'cols-4');
+  board.innerHTML = g1.cards.map((c, idx) => {
+    const isSideB = dualBack && c.side === 'B';
+    const backLbl = dualBack ? TYPE_META[c.type].short : '蔬菜卡';
+    const emblem = isSideB ? '🧺' : '🥬';
+    return `
+      <div class="mem-card" data-idx="${idx}">
+        <div class="mem-inner">
+          <div class="mem-face mem-back ${isSideB ? 'side-b' : ''}">
+            <div class="back-emblem">${emblem}</div>
+            <div class="back-label">${backLbl}</div>
+          </div>
+          <div class="mem-face mem-front">
+            <span class="type-chip ${TYPE_META[c.type].cls}">${TYPE_META[c.type].short}</span>
+            <div class="mem-front-body">${renderCardContentHTML(c.veg, c.type)}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  board.querySelectorAll('.mem-card').forEach(el => {
+    el.addEventListener('click', () => handleG1CardClick(parseInt(el.dataset.idx, 10), el));
+  });
+
+  state.timerInterval = setInterval(() => {
+    g1.seconds++;
+    document.getElementById('g1Time').textContent = formatTime(g1.seconds);
+  }, 1000);
+}
+
+function handleG1CardClick(idx, el) {
+  if (!g1 || g1.lock) return;
+  const card = g1.cards[idx];
+  if (card.matched) return;
+  if (g1.flipped.some(f => f.idx === idx)) return;
+
+  SoundFX.flip();
+  el.classList.add('flipped');
+  g1.flipped.push({ idx, card, el });
+
+  if (g1.flipped.length === 2) {
+    g1.lock = true;
+    g1.moves++;
+    document.getElementById('g1Moves').textContent = g1.moves;
+
+    const [first, second] = g1.flipped;
+    const isMatch = (first.card.veg.id === second.card.veg.id) && (first.card.side !== second.card.side);
+
+    if (isMatch) {
+      g1.combo++;
+      SoundFX.match(g1.combo);
+      first.card.matched = true;
+      second.card.matched = true;
+      first.el.classList.add('matched');
+      second.el.classList.add('matched');
+      g1.matchedPairs++;
+      g1.maxCombo = Math.max(g1.maxCombo, g1.combo);
+      g1.score += 100 + (g1.combo - 1) * 25;
+      markMastered(first.card.veg.id);
+
+      document.getElementById('g1Matched').textContent = `${g1.matchedPairs}/${g1.pairCount}`;
+      document.getElementById('g1Combo').textContent = g1.combo;
+      const comboBox = document.getElementById('g1ComboBox');
+      comboBox.classList.toggle('combo-hot', g1.combo >= 2);
+
+      const v = first.card.veg;
+      const kb = document.getElementById('g1Knowledge');
+      kb.className = 'knowledge-banner highlight';
+      kb.innerHTML = `
+        <img class="kb-thumb" src="${VEG_IMAGES[v.id]}" alt="${v.zh}" />
+        <div>
+          <span class="kb-main">✅ 配對成功！ ${v.zh} ＝ ${v.hanzi}</span>
+          <span class="kb-tailo">（${v.tailo}）</span>
+          <span class="kb-note">${v.note}</span>
+        </div>
+      `;
+
+      g1.flipped = [];
+      g1.lock = false;
+
+      if (g1.matchedPairs === g1.pairCount) {
+        stopTimers();
+        const efficiency = g1.pairCount / g1.moves;
+        const stars = efficiency >= 0.7 ? 3 : efficiency >= 0.45 ? 2 : 1;
+        const finalScore = g1.score + Math.max(0, (g1.pairCount * 20) - g1.seconds * 2);
+        const isBest = !state.stats.bestG1 || finalScore > state.stats.bestG1.score;
+        if (isBest) {
+          state.stats.bestG1 = { score: finalScore, moves: g1.moves, time: g1.seconds };
+          saveStats(state.stats);
+        }
+        setTimeout(() => {
+          openResultModal({
+            stars,
+            title: isBest ? '🎉 刷新翻牌最佳紀錄！' : '🎉 翻牌記憶挑戰成功！',
+            sub: `完成了 ${g1.pairCount} 組「${TYPE_META[state.typeA].short} ↔ ${TYPE_META[state.typeB].short}」蔬菜配對`,
+            metrics: [
+              { label: '總分', value: finalScore },
+              { label: '總步數', value: `${g1.moves} 步` },
+              { label: '完成時間', value: formatTime(g1.seconds) }
+            ],
+            reviewVegs: g1.chosenVegs,
+            missedIds: g1.missedIds,
+            onReplay: startGame1
+          });
+        }, 500);
+      }
+    } else {
+      SoundFX.wrong();
+      g1.combo = 0;
+      document.getElementById('g1Combo').textContent = '0';
+      document.getElementById('g1ComboBox').classList.remove('combo-hot');
+      g1.missedIds.push(first.card.veg.id, second.card.veg.id);
+
+      first.el.classList.add('wrong');
+      second.el.classList.add('wrong');
+      const kb = document.getElementById('g1Knowledge');
+      kb.className = 'knowledge-banner wrong-flash';
+      kb.innerHTML = `<span>❌ 還差一點點，記住剛才翻開的位置再試一次！</span>`;
+
+      setTimeout(() => {
+        first.el.classList.remove('flipped', 'wrong');
+        second.el.classList.remove('flipped', 'wrong');
+        g1.flipped = [];
+        g1.lock = false;
+      }, 880);
+    }
+  }
+}
+
+document.getElementById('btnStartG1').addEventListener('click', startGame1);
+document.getElementById('btnG1Restart').addEventListener('click', startGame1);
+
+/* ================================================================
+   GAME 2: LINE CONNECT (連線配對挑戰)
+================================================================ */
+let g2 = null;
+const LINE_COLORS = ['#2D6A4F', '#D95D39', '#2A6F97', '#7B4FA0', '#C98A1A', '#2B8A78'];
+
+function startGame2() {
+  showView('g2');
+  const pool = shuffle(getPool());
+  const perRound = parseInt(document.getElementById('g2PerRoundSelect').value, 10);
+  const rounds = [];
+  for (let i = 0; i < pool.length; i += perRound) {
+    rounds.push(pool.slice(i, i + perRound));
+  }
+
+  g2 = {
+    allVegs: pool,
+    rounds,
+    roundIdx: 0,
+    selectedLeft: null,
+    selectedRight: null,
+    connections: [], // { vegId, color }
+    correctTotal: 0,
+    mistakes: 0,
+    seconds: 0,
+    missedIds: [],
+    lock: false
+  };
+
+  document.getElementById('g2ModeBadge').textContent =
+    `${scopeName()} ｜ ${TYPE_META[state.typeA].short} ↔ ${TYPE_META[state.typeB].short}`;
+  document.getElementById('g2Score').textContent = '0';
+  document.getElementById('g2Mistakes').textContent = '0';
+  document.getElementById('g2Time').textContent = '00:00';
+
+  state.timerInterval = setInterval(() => {
+    g2.seconds++;
+    document.getElementById('g2Time').textContent = formatTime(g2.seconds);
+  }, 1000);
+
+  renderG2Round();
+}
+
+function renderG2Round() {
+  const roundVegs = g2.rounds[g2.roundIdx];
+  g2.selectedLeft = null;
+  g2.selectedRight = null;
+  g2.connections = [];
+  g2.lock = false;
+
+  document.getElementById('g2RoundText').textContent = `${g2.roundIdx + 1}/${g2.rounds.length}`;
+  document.getElementById('g2RoundPips').innerHTML = g2.rounds.map((_, i) => {
+    const cls = i < g2.roundIdx ? 'done' : i === g2.roundIdx ? 'current' : '';
+    return `<div class="round-pip ${cls}"></div>`;
+  }).join('');
+
+  const kb = document.getElementById('g2Knowledge');
+  kb.className = 'knowledge-banner';
+  kb.innerHTML = `<span>🔗 第 ${g2.roundIdx + 1} 回合：點選左側與右側互相對應的蔬菜，全部連起來即可進入下一關！</span>`;
+
+  const leftList = shuffle(roundVegs);
+  const rightList = shuffle(roundVegs);
+
+  const leftCol = document.getElementById('g2LeftCol');
+  const rightCol = document.getElementById('g2RightCol');
+
+  leftCol.innerHTML = `<div class="connect-col-head">${TYPE_META[state.typeA].label}</div>` +
+    leftList.map(v => `
+      <div class="conn-card left-card" data-side="left" data-id="${v.id}">
+        ${renderCardContentHTML(v, state.typeA)}
+        <span class="conn-dot"></span>
+      </div>
+    `).join('');
+
+  rightCol.innerHTML = `<div class="connect-col-head">${TYPE_META[state.typeB].label}</div>` +
+    rightList.map(v => `
+      <div class="conn-card right-card" data-side="right" data-id="${v.id}">
+        <span class="conn-dot"></span>
+        ${renderCardContentHTML(v, state.typeB)}
+      </div>
+    `).join('');
+
+  leftCol.querySelectorAll('.conn-card').forEach(el => {
+    el.addEventListener('click', () => handleG2Select('left', parseInt(el.dataset.id, 10), el));
+  });
+  rightCol.querySelectorAll('.conn-card').forEach(el => {
+    el.addEventListener('click', () => handleG2Select('right', parseInt(el.dataset.id, 10), el));
+  });
+
+  drawG2Lines();
+}
+
+function handleG2Select(side, vegId, el) {
+  if (!g2 || g2.lock) return;
+  if (el.classList.contains('matched')) return;
+
+  SoundFX.select();
+  if (side === 'left') {
+    document.querySelectorAll('#g2LeftCol .conn-card').forEach(c => c.classList.remove('selected'));
+    if (g2.selectedLeft && g2.selectedLeft.id === vegId) {
+      g2.selectedLeft = null;
+      return;
+    }
+    el.classList.add('selected');
+    g2.selectedLeft = { id: vegId, el };
+  } else {
+    document.querySelectorAll('#g2RightCol .conn-card').forEach(c => c.classList.remove('selected'));
+    if (g2.selectedRight && g2.selectedRight.id === vegId) {
+      g2.selectedRight = null;
+      return;
+    }
+    el.classList.add('selected');
+    g2.selectedRight = { id: vegId, el };
+  }
+
+  if (g2.selectedLeft && g2.selectedRight) {
+    const L = g2.selectedLeft;
+    const R = g2.selectedRight;
+    if (L.id === R.id) {
+      g2.correctTotal++;
+      SoundFX.match(g2.connections.length + 1);
+      L.el.classList.remove('selected');
+      R.el.classList.remove('selected');
+      L.el.classList.add('matched');
+      R.el.classList.add('matched');
+      const color = LINE_COLORS[g2.connections.length % LINE_COLORS.length];
+      g2.connections.push({ vegId: L.id, color });
+      markMastered(L.id);
+      document.getElementById('g2Score').textContent = g2.correctTotal;
+
+      const v = VOCAB_DATA.find(x => x.id === L.id);
+      const kb = document.getElementById('g2Knowledge');
+      kb.className = 'knowledge-banner highlight';
+      kb.innerHTML = `
+        <img class="kb-thumb" src="${VEG_IMAGES[v.id]}" alt="${v.zh}" />
+        <div>
+          <span class="kb-main">✅ 連線成功！ ${v.zh} ＝ ${v.hanzi}</span>
+          <span class="kb-tailo">（${v.tailo}）</span>
+          <span class="kb-note">${v.note}</span>
+        </div>
+      `;
+
+      g2.selectedLeft = null;
+      g2.selectedRight = null;
+      drawG2Lines();
+
+      if (g2.connections.length === g2.rounds[g2.roundIdx].length) {
+        g2.lock = true;
+        if (g2.roundIdx + 1 < g2.rounds.length) {
+          SoundFX.roundClear();
+          setTimeout(() => {
+            g2.roundIdx++;
+            renderG2Round();
+          }, 750);
+        } else {
+          stopTimers();
+          const totalAttempts = g2.correctTotal + g2.mistakes;
+          const accuracy = Math.round((g2.correctTotal / Math.max(1, totalAttempts)) * 100);
+          const stars = accuracy >= 92 ? 3 : accuracy >= 75 ? 2 : 1;
+          const isBest = !state.stats.bestG2 ||
+            accuracy > state.stats.bestG2.accuracy ||
+            (accuracy === state.stats.bestG2.accuracy && g2.seconds < state.stats.bestG2.time);
+          if (isBest) {
+            state.stats.bestG2 = { accuracy, time: g2.seconds };
+            saveStats(state.stats);
+          }
+          setTimeout(() => {
+            openResultModal({
+              stars,
+              title: isBest ? '🎉 刷新連線最佳紀錄！' : '🎉 全部回合連線通關！',
+              sub: `完成 ${g2.rounds.length} 回合共 ${g2.allVegs.length} 種蔬菜配對`,
+              metrics: [
+                { label: '正確率', value: `${accuracy}%` },
+                { label: '失誤次數', value: `${g2.mistakes} 次` },
+                { label: '總耗時', value: formatTime(g2.seconds) }
+              ],
+              reviewVegs: g2.allVegs,
+              missedIds: g2.missedIds,
+              onReplay: startGame2
+            });
+          }, 550);
+        }
+      }
+    } else {
+      SoundFX.wrong();
+      g2.lock = true;
+      g2.mistakes++;
+      g2.missedIds.push(L.id, R.id);
+      document.getElementById('g2Mistakes').textContent = g2.mistakes;
+      L.el.classList.add('wrong');
+      R.el.classList.add('wrong');
+      const kb = document.getElementById('g2Knowledge');
+      kb.className = 'knowledge-banner wrong-flash';
+      kb.innerHTML = `<span>❌ 這兩張不是同一種蔬菜喔，再仔細看看！</span>`;
+      setTimeout(() => {
+        L.el.classList.remove('selected', 'wrong');
+        R.el.classList.remove('selected', 'wrong');
+        g2.selectedLeft = null;
+        g2.selectedRight = null;
+        g2.lock = false;
+      }, 520);
+    }
+  }
+}
+
+function drawG2Lines() {
+  const stage = document.getElementById('g2Stage');
+  const svg = document.getElementById('g2Svg');
+  if (!stage || !svg || !g2) return;
+  const stageRect = stage.getBoundingClientRect();
+  svg.setAttribute('viewBox', `0 0 ${stageRect.width} ${stageRect.height}`);
+
+  let paths = '';
+  g2.connections.forEach(conn => {
+    const leftDot = stage.querySelector(`.left-card[data-id="${conn.vegId}"] .conn-dot`);
+    const rightDot = stage.querySelector(`.right-card[data-id="${conn.vegId}"] .conn-dot`);
+    if (!leftDot || !rightDot) return;
+    const lr = leftDot.getBoundingClientRect();
+    const rr = rightDot.getBoundingClientRect();
+    const x1 = lr.left + lr.width / 2 - stageRect.left;
+    const y1 = lr.top + lr.height / 2 - stageRect.top;
+    const x2 = rr.left + rr.width / 2 - stageRect.left;
+    const y2 = rr.top + rr.height / 2 - stageRect.top;
+    const dx = Math.max(40, (x2 - x1) * 0.45);
+    paths += `
+      <path d="M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}"
+        fill="none" stroke="${conn.color}" stroke-width="4.5" stroke-linecap="round" opacity="0.88" />
+      <circle cx="${x1}" cy="${y1}" r="4.5" fill="${conn.color}" />
+      <circle cx="${x2}" cy="${y2}" r="4.5" fill="${conn.color}" />
+    `;
+  });
+  svg.innerHTML = paths;
+}
+
+window.addEventListener('resize', () => {
+  if (state.view === 'g2') drawG2Lines();
+});
+
+document.getElementById('btnStartG2').addEventListener('click', startGame2);
+document.getElementById('btnG2Restart').addEventListener('click', startGame2);
+
+/* ================================================================
+   GAME 3: SPEED ORDER QUIZ (限時快手點單)
+================================================================ */
+let g3 = null;
+// Weighted Taiwanese + Picture random combos (NEVER pure Mandarin!)
+const TAIWANESE_MIX_PAIRS = [
+  ['img', 'hanzi'], ['img', 'hanzi'], ['img', 'hanzi'],
+  ['img', 'tailo'], ['img', 'tailo'], ['img', 'tailo'],
+  ['hanzi', 'img'], ['hanzi', 'img'],
+  ['tailo', 'img'], ['tailo', 'img'],
+  ['hanzi', 'tailo'], ['hanzi', 'tailo'],
+  ['tailo', 'hanzi'], ['tailo', 'hanzi'],
+  ['zh', 'hanzi'],
+  ['zh', 'tailo']
+];
+
+function startGame3() {
+  showView('g3');
+  const mode = document.getElementById('g3ModeSelect').value; // 'time60' | 'quiz12'
+  const choiceCount = parseInt(document.getElementById('g3ChoiceCount').value, 10);
+  const mixMode = document.getElementById('g3MixToggle').checked;
+  const pool = getPool();
+
+  g3 = {
+    mode,
+    choiceCount: Math.min(choiceCount, pool.length),
+    mixMode,
+    pool,
+    queue: shuffle(pool),
+    score: 0,
+    combo: 0,
+    maxCombo: 0,
+    correct: 0,
+    totalAnswered: 0,
+    timeLeft: 60,
+    maxTime: 60,
+    lastTickSec: 60,
+    lives: 3,
+    targetTotal: Math.min(12, pool.length),
+    current: null,
+    lock: false,
+    reviewedVegs: [],
+    missedIds: []
+  };
+
+  const badgeText = mixMode
+    ? `${scopeName()} ｜ 🎲 台語圖片隨機出題`
+    : `${scopeName()} ｜ ${TYPE_META[state.typeA].short} → ${TYPE_META[state.typeB].short}`;
+  document.getElementById('g3ModeBadge').textContent = badgeText;
+  document.getElementById('g3Score').textContent = '0';
+  document.getElementById('g3Combo').textContent = '0';
+  document.getElementById('g3ComboBox').classList.remove('combo-hot');
+
+  const timerTrack = document.getElementById('g3TimerTrack');
+  if (mode === 'time60') {
+    timerTrack.style.display = 'block';
+    updateG3TimerUI();
+    state.timerInterval = setInterval(() => {
+      g3.timeLeft = Math.max(0, +(g3.timeLeft - 0.2).toFixed(1));
+      updateG3TimerUI();
+      // Kahoot final-15s music rush & final-5s countdown ticks!
+      if (g3.timeLeft <= 15 && g3.timeLeft > 0) {
+        SoundFX.setBgmMode('rush');
+      } else if (g3.timeLeft > 15) {
+        SoundFX.setBgmMode('play');
+      }
+      const ceilSec = Math.ceil(g3.timeLeft);
+      if (ceilSec <= 5 && ceilSec > 0 && ceilSec < g3.lastTickSec) {
+        g3.lastTickSec = ceilSec;
+        SoundFX.tick(ceilSec <= 3);
+      }
+      if (g3.timeLeft <= 0) {
+        finishGame3('⏰ 時間到！點單挑戰結束！');
+      }
+    }, 200);
+  } else {
+    timerTrack.style.display = 'none';
+    updateG3LivesUI();
+  }
+
+  nextG3Question();
+}
+
+function updateG3TimerUI() {
+  document.getElementById('g3ExtraStat').innerHTML = `⏱️ <span class="val">${Math.ceil(g3.timeLeft)}s</span>`;
+  const pct = Math.max(0, Math.min(100, (g3.timeLeft / g3.maxTime) * 100));
+  const fill = document.getElementById('g3TimerFill');
+  fill.style.width = pct + '%';
+  fill.classList.toggle('low', g3.timeLeft <= 12);
+}
+
+function updateG3LivesUI() {
+  const hearts = '❤️'.repeat(g3.lives) + '🤍'.repeat(3 - g3.lives);
+  const qNum = Math.min(g3.totalAnswered + 1, g3.targetTotal);
+  document.getElementById('g3ExtraStat').innerHTML = `${hearts} <span class="val" style="margin-left:6px;">${qNum}/${g3.targetTotal}</span>`;
+}
+
+function nextG3Question() {
+  if (!g3) return;
+  g3.lock = false;
+
+  if (g3.queue.length === 0) g3.queue = shuffle(g3.pool);
+  const target = g3.queue.pop();
+
+  let promptType = state.typeA;
+  let answerType = state.typeB;
+  if (g3.mixMode) {
+    const picked = TAIWANESE_MIX_PAIRS[Math.floor(Math.random() * TAIWANESE_MIX_PAIRS.length)];
+    promptType = picked[0];
+    answerType = picked[1];
+  }
+
+  const distractors = shuffle(g3.pool.filter(v => v.id !== target.id)).slice(0, g3.choiceCount - 1);
+  const options = shuffle([target, ...distractors]);
+
+  g3.current = { target, promptType, answerType, options };
+  g3.reviewedVegs.push(target);
+
+  const chip = document.getElementById('g3PromptChip');
+  chip.className = 'type-chip ' + TYPE_META[promptType].cls;
+  chip.textContent = `客人點單：${TYPE_META[promptType].label}`;
+  document.getElementById('g3PromptHint').textContent = `請從下方選出正確的【${TYPE_META[answerType].short}】`;
+  document.getElementById('g3PromptBody').innerHTML = renderCardContentHTML(target, promptType);
+
+  const optsEl = document.getElementById('g3Options');
+  optsEl.className = 'speed-options' + (options.length > 4 ? ' opts-6' : '');
+  optsEl.innerHTML = options.map((opt, idx) => `
+    <button class="speed-opt-btn" data-id="${opt.id}" data-key="${idx + 1}">
+      <span class="opt-key">${idx + 1}</span>
+      ${renderCardContentHTML(opt, answerType)}
+    </button>
+  `).join('');
+
+  optsEl.querySelectorAll('.speed-opt-btn').forEach(btn => {
+    btn.addEventListener('click', () => handleG3Answer(parseInt(btn.dataset.id, 10), btn));
+  });
+
+  if (g3.mode === 'quiz12') updateG3LivesUI();
+}
+
+function handleG3Answer(chosenId, btnEl) {
+  if (!g3 || g3.lock || !g3.current) return;
+  g3.lock = true;
+  g3.totalAnswered++;
+
+  const { target } = g3.current;
+  const allBtns = document.querySelectorAll('#g3Options .speed-opt-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('g3Feedback');
+
+  if (chosenId === target.id) {
+    g3.combo++;
+    SoundFX.match(g3.combo);
+    btnEl.classList.add('correct');
+    g3.correct++;
+    g3.maxCombo = Math.max(g3.maxCombo, g3.combo);
+    const mult = Math.min(3, 1 + Math.floor((g3.combo - 1) / 3) * 0.5);
+    const gained = Math.round(100 * mult);
+    g3.score += gained;
+    markMastered(target.id);
+
+    let bonusTxt = '';
+    if (g3.mode === 'time60' && g3.combo > 0 && g3.combo % 4 === 0) {
+      g3.timeLeft = Math.min(g3.maxTime, g3.timeLeft + 3);
+      updateG3TimerUI();
+      bonusTxt = ' ⏱️ +3 秒獎勵！';
+    }
+
+    document.getElementById('g3Score').textContent = g3.score;
+    document.getElementById('g3Combo').textContent = g3.combo;
+    document.getElementById('g3ComboBox').classList.toggle('combo-hot', g3.combo >= 3);
+
+    fb.className = 'speed-feedback-bar ok';
+    fb.innerHTML = `<span>✅ 答對 +${gained} 分！ ${target.zh} ＝ ${target.hanzi}（<span style="font-family:var(--font-tailo)">${target.tailo}</span>）${bonusTxt}</span>`;
+
+    setTimeout(() => {
+      if (state.view !== 'g3') return;
+      if (g3.mode === 'quiz12' && g3.totalAnswered >= g3.targetTotal) {
+        finishGame3('🎉 12 題快手測驗全部完成！');
+      } else {
+        nextG3Question();
+      }
+    }, 520);
+  } else {
+    SoundFX.wrong();
+    btnEl.classList.add('wrong');
+    g3.combo = 0;
+    g3.missedIds.push(target.id);
+    document.getElementById('g3Combo').textContent = '0';
+    document.getElementById('g3ComboBox').classList.remove('combo-hot');
+
+    const correctBtn = document.querySelector(`#g3Options .speed-opt-btn[data-id="${target.id}"]`);
+    if (correctBtn) correctBtn.classList.add('correct');
+
+    if (g3.mode === 'quiz12') {
+      g3.lives = Math.max(0, g3.lives - 1);
+      updateG3LivesUI();
+    }
+
+    fb.className = 'speed-feedback-bar bad';
+    fb.innerHTML = `<span>❌ 正解是：${target.zh} ＝ ${target.hanzi}（<span style="font-family:var(--font-tailo)">${target.tailo}</span>）</span>`;
+
+    setTimeout(() => {
+      if (state.view !== 'g3') return;
+      if (g3.mode === 'quiz12' && (g3.lives <= 0 || g3.totalAnswered >= g3.targetTotal)) {
+        finishGame3(g3.lives <= 0 ? '💔 愛心用完了，再接再厲！' : '🎉 測驗完成！');
+      } else {
+        nextG3Question();
+      }
+    }, 1250);
+  }
+}
+
+function finishGame3(headline) {
+  stopTimers();
+  const accuracy = g3.totalAnswered > 0 ? Math.round((g3.correct / g3.totalAnswered) * 100) : 0;
+  let stars = 1;
+  if (g3.mode === 'time60') {
+    stars = g3.score >= 1500 ? 3 : g3.score >= 800 ? 2 : 1;
+  } else {
+    stars = (g3.lives === 3 && accuracy >= 90) ? 3 : (g3.lives > 0 && accuracy >= 70) ? 2 : 1;
+  }
+
+  const isBest = !state.stats.bestG3 || g3.score > state.stats.bestG3.score;
+  if (isBest && g3.score > 0) {
+    state.stats.bestG3 = { score: g3.score, maxCombo: g3.maxCombo };
+    saveStats(state.stats);
+  }
+
+  openResultModal({
+    stars,
+    title: isBest && g3.score > 0 ? '🏆 刷新快手最高分！' : headline,
+    sub: `共作答 ${g3.totalAnswered} 題，答對 ${g3.correct} 題（正確率 ${accuracy}%）`,
+    metrics: [
+      { label: '總得分', value: g3.score },
+      { label: '最高連擊', value: `${g3.maxCombo} 連` },
+      { label: '正確率', value: `${accuracy}%` }
+    ],
+    reviewVegs: g3.reviewedVegs,
+    missedIds: g3.missedIds,
+    onReplay: startGame3
+  });
+}
+
+// Keyboard shortcut 1-6 for Game 3
+window.addEventListener('keydown', (e) => {
+  if (state.view !== 'g3' || !g3 || g3.lock) return;
+  const num = parseInt(e.key, 10);
+  if (num >= 1 && num <= 6) {
+    const btn = document.querySelector(`#g3Options .speed-opt-btn[data-key="${num}"]`);
+    if (btn && !btn.disabled) btn.click();
+  }
+});
+
+document.getElementById('btnStartG3').addEventListener('click', startGame3);
+document.getElementById('btnG3Restart').addEventListener('click', startGame3);
+
+/* ================================================================
+   GAME 4: TAIWANESE WORD BUILDER (台語拼字高手)
+================================================================ */
+let g4 = null;
+
+function splitWordUnits(veg, mode) {
+  if (mode === 'hanzi') {
+    return Array.from(veg.hanzi);
+  }
+  return veg.tailo.split('-');
+}
+
+function getDistractorUnits(targetVeg, mode, neededCount) {
+  const targetUnits = new Set(splitWordUnits(targetVeg, mode));
+  const candidates = [];
+  VOCAB_DATA.forEach(v => {
+    if (v.id === targetVeg.id) return;
+    splitWordUnits(v, mode).forEach(u => {
+      if (!targetUnits.has(u) && !candidates.includes(u)) {
+        candidates.push(u);
+      }
+    });
+  });
+  return shuffle(candidates).slice(0, neededCount);
+}
+
+function startGame4() {
+  showView('g4');
+  const targetMode = document.getElementById('g4TargetSelect').value; // 'hanzi' | 'tailo' | 'mix'
+  const showZhHint = document.getElementById('g4ShowZhHint').checked;
+  const pool = shuffle(getPool());
+  const totalQ = Math.min(10, pool.length);
+
+  g4 = {
+    targetMode,
+    showZhHint,
+    questions: pool.slice(0, totalQ),
+    qIdx: 0,
+    score: 0,
+    combo: 0,
+    maxCombo: 0,
+    firstTryCorrect: 0,
+    usedHintOnCurrent: false,
+    hadWrongOnCurrent: false,
+    currentMode: 'hanzi',
+    answerUnits: [],
+    tiles: [], // { id, text, used }
+    slots: [], // tileId or null
+    lock: false,
+    missedIds: []
+  };
+
+  const modeLabel = targetMode === 'hanzi' ? '拼台語漢字' : targetMode === 'tailo' ? '拼臺羅音節' : '漢字／臺羅交替';
+  document.getElementById('g4ModeBadge').textContent = `${scopeName()} ｜ ${modeLabel}`;
+  document.getElementById('g4Score').textContent = '0';
+  document.getElementById('g4Combo').textContent = '0';
+  document.getElementById('g4ComboBox').classList.remove('combo-hot');
+
+  renderG4Question();
+}
+
+function renderG4Question() {
+  if (!g4) return;
+  const veg = g4.questions[g4.qIdx];
+  g4.lock = false;
+  g4.usedHintOnCurrent = false;
+  g4.hadWrongOnCurrent = false;
+
+  g4.currentMode = g4.targetMode === 'mix'
+    ? (g4.qIdx % 2 === 0 ? 'hanzi' : 'tailo')
+    : g4.targetMode;
+
+  g4.answerUnits = splitWordUnits(veg, g4.currentMode);
+  const distractors = getDistractorUnits(veg, g4.currentMode, Math.min(3, Math.max(2, 6 - g4.answerUnits.length)));
+  const rawTiles = shuffle([...g4.answerUnits, ...distractors]);
+  g4.tiles = rawTiles.map((text, i) => ({ id: i, text, used: false }));
+  g4.slots = new Array(g4.answerUnits.length).fill(null);
+
+  document.getElementById('g4Progress').textContent = `${g4.qIdx + 1}/${g4.questions.length}`;
+  const chip = document.getElementById('g4PromptChip');
+  chip.className = 'type-chip ' + (g4.currentMode === 'hanzi' ? 'hanzi' : 'tailo');
+  chip.textContent = g4.currentMode === 'hanzi' ? '✍️ 請拼出這張圖的「台語漢字」' : '🔤 請拼出這張圖的「臺羅拼音」';
+  document.getElementById('g4PromptHint').textContent = `共 ${g4.answerUnits.length} 格`;
+
+  const img = document.getElementById('g4Img');
+  img.src = VEG_IMAGES[veg.id];
+  img.alt = veg.zh;
+
+  document.getElementById('g4ZhHintWrap').innerHTML = g4.showZhHint
+    ? `<span class="builder-zh-hint">華語提示：${veg.zh}</span>`
+    : `<span style="font-size:12.5px; color:var(--ink-soft); font-weight:700;">純看圖挑戰中！</span>`;
+
+  const fb = document.getElementById('g4Feedback');
+  fb.className = 'speed-feedback-bar';
+  fb.innerHTML = `<span>💡 依序點選下方字磚填入空格；點空格內的字可以退回重排！</span>`;
+
+  drawG4Board();
+}
+
+function drawG4Board() {
+  const isTailo = g4.currentMode === 'tailo';
+  const slotsEl = document.getElementById('g4Slots');
+  slotsEl.innerHTML = g4.slots.map((tileId, sIdx) => {
+    const tile = tileId !== null ? g4.tiles.find(t => t.id === tileId) : null;
+    const dash = (isTailo && sIdx < g4.slots.length - 1) ? '<span class="builder-dash">-</span>' : '';
+    return `<button class="builder-slot ${isTailo ? 'tailo-mode' : ''} ${tile ? 'filled' : ''}" data-sidx="${sIdx}">${tile ? tile.text : ''}</button>${dash}`;
+  }).join('');
+
+  slotsEl.querySelectorAll('.builder-slot').forEach(el => {
+    el.addEventListener('click', () => {
+      if (g4.lock) return;
+      const sIdx = parseInt(el.dataset.sidx, 10);
+      const tid = g4.slots[sIdx];
+      if (tid !== null) {
+        SoundFX.select();
+        const t = g4.tiles.find(x => x.id === tid);
+        if (t) t.used = false;
+        g4.slots[sIdx] = null;
+        drawG4Board();
+      }
+    });
+  });
+
+  const tilesEl = document.getElementById('g4Tiles');
+  tilesEl.innerHTML = g4.tiles.map(t => `
+    <button class="builder-tile ${isTailo ? 'tailo-mode' : ''}" data-tid="${t.id}" ${t.used ? 'disabled' : ''}>${t.text}</button>
+  `).join('');
+
+  tilesEl.querySelectorAll('.builder-tile').forEach(el => {
+    el.addEventListener('click', () => {
+      if (g4.lock) return;
+      const tid = parseInt(el.dataset.tid, 10);
+      const emptyIdx = g4.slots.findIndex(x => x === null);
+      if (emptyIdx === -1) return;
+      SoundFX.flip();
+      const t = g4.tiles.find(x => x.id === tid);
+      t.used = true;
+      g4.slots[emptyIdx] = tid;
+      drawG4Board();
+      if (!g4.slots.includes(null)) {
+        checkG4Answer();
+      }
+    });
+  });
+}
+
+function checkG4Answer() {
+  const veg = g4.questions[g4.qIdx];
+  const built = g4.slots.map(tid => g4.tiles.find(t => t.id === tid).text);
+  const isCorrect = built.every((txt, i) => txt === g4.answerUnits[i]);
+  const slotEls = document.querySelectorAll('#g4Slots .builder-slot');
+  const fb = document.getElementById('g4Feedback');
+
+  if (isCorrect) {
+    g4.lock = true;
+    g4.combo++;
+    g4.maxCombo = Math.max(g4.maxCombo, g4.combo);
+    SoundFX.match(g4.combo);
+    slotEls.forEach(el => el.classList.add('slot-ok'));
+
+    const pts = (g4.hadWrongOnCurrent || g4.usedHintOnCurrent) ? 70 : (120 + (g4.combo - 1) * 20);
+    if (!g4.hadWrongOnCurrent && !g4.usedHintOnCurrent) g4.firstTryCorrect++;
+    g4.score += pts;
+    markMastered(veg.id);
+
+    document.getElementById('g4Score').textContent = g4.score;
+    document.getElementById('g4Combo').textContent = g4.combo;
+    document.getElementById('g4ComboBox').classList.toggle('combo-hot', g4.combo >= 2);
+
+    fb.className = 'speed-feedback-bar ok';
+    fb.innerHTML = `<span>✅ 拼對了 +${pts} 分！ ${veg.zh} ＝ ${veg.hanzi}（<span style="font-family:var(--font-tailo)">${veg.tailo}</span>）</span>`;
+
+    setTimeout(() => {
+      if (state.view !== 'g4') return;
+      g4.qIdx++;
+      if (g4.qIdx >= g4.questions.length) {
+        const accuracy = Math.round((g4.firstTryCorrect / g4.questions.length) * 100);
+        const stars = accuracy >= 85 ? 3 : accuracy >= 60 ? 2 : 1;
+        const isBest = !state.stats.bestG4 || g4.score > state.stats.bestG4.score;
+        if (isBest) {
+          state.stats.bestG4 = { score: g4.score, accuracy };
+          saveStats(state.stats);
+        }
+        openResultModal({
+          stars,
+          title: isBest ? '🏆 刷新拼字最佳紀錄！' : '🎉 台語拼字挑戰完成！',
+          sub: `完成了 ${g4.questions.length} 題蔬菜拼字，一次拼對率 ${accuracy}%`,
+          metrics: [
+            { label: '總得分', value: g4.score },
+            { label: '一次拼對率', value: `${accuracy}%` },
+            { label: '最高連擊', value: `${g4.maxCombo} 連` }
+          ],
+          reviewVegs: g4.questions,
+          missedIds: g4.missedIds,
+          onReplay: startGame4
+        });
+      } else {
+        renderG4Question();
+      }
+    }, 950);
+  } else {
+    g4.lock = true;
+    g4.combo = 0;
+    g4.hadWrongOnCurrent = true;
+    g4.missedIds.push(veg.id);
+    SoundFX.wrong();
+    document.getElementById('g4Combo').textContent = '0';
+    document.getElementById('g4ComboBox').classList.remove('combo-hot');
+
+    // Mark wrong slots specifically so the learner can fix them!
+    slotEls.forEach((el, i) => {
+      if (built[i] !== g4.answerUnits[i]) el.classList.add('slot-bad');
+      else el.classList.add('slot-ok');
+    });
+    fb.className = 'speed-feedback-bar bad';
+    fb.innerHTML = `<span>❌ 紅色格子的位置不太對喔，已幫你退回再試一次！</span>`;
+
+    setTimeout(() => {
+      if (!g4 || state.view !== 'g4') return;
+      // Pop only the wrong slots back to the tile tray!
+      for (let i = 0; i < g4.slots.length; i++) {
+        const tid = g4.slots[i];
+        const t = g4.tiles.find(x => x.id === tid);
+        if (t && t.text !== g4.answerUnits[i]) {
+          t.used = false;
+          g4.slots[i] = null;
+        }
+      }
+      g4.lock = false;
+      drawG4Board();
+    }, 780);
+  }
+}
+
+document.getElementById('btnG4Clear').addEventListener('click', () => {
+  if (!g4 || g4.lock) return;
+  SoundFX.select();
+  g4.tiles.forEach(t => t.used = false);
+  g4.slots.fill(null);
+  drawG4Board();
+});
+
+document.getElementById('btnG4Hint').addEventListener('click', () => {
+  if (!g4 || g4.lock) return;
+  // Find first empty or incorrect slot and fill it with the right tile
+  let targetIdx = g4.slots.findIndex((tid, i) => tid === null || g4.tiles.find(t => t.id === tid).text !== g4.answerUnits[i]);
+  if (targetIdx === -1) return;
+  g4.usedHintOnCurrent = true;
+  SoundFX.flip();
+  // Return wrong tile in targetIdx if occupied
+  if (g4.slots[targetIdx] !== null) {
+    const oldTile = g4.tiles.find(t => t.id === g4.slots[targetIdx]);
+    if (oldTile) oldTile.used = false;
+    g4.slots[targetIdx] = null;
+  }
+  const neededText = g4.answerUnits[targetIdx];
+  let rightTile = g4.tiles.find(t => !t.used && t.text === neededText);
+  if (!rightTile) {
+    // Pull it from another wrongly placed slot
+    const wrongSlotIdx = g4.slots.findIndex((tid, i) => tid !== null && i !== targetIdx && g4.tiles.find(t => t.id === tid).text === neededText && g4.answerUnits[i] !== neededText);
+    if (wrongSlotIdx !== -1) {
+      rightTile = g4.tiles.find(t => t.id === g4.slots[wrongSlotIdx]);
+      g4.slots[wrongSlotIdx] = null;
+    }
+  }
+  if (rightTile) {
+    rightTile.used = true;
+    g4.slots[targetIdx] = rightTile.id;
+    drawG4Board();
+    if (!g4.slots.includes(null)) checkG4Answer();
+  }
+});
+
+document.getElementById('btnStartG4').addEventListener('click', startGame4);
+document.getElementById('btnG4Restart').addEventListener('click', startGame4);
+
+/* ================================================================
+   GAME 5: MARKET INSPECTOR — TRUE / FALSE (菜攤驗貨快判)
+================================================================ */
+let g5 = null;
+
+function startGame5() {
+  showView('g5');
+  const mode = document.getElementById('g5ModeSelect').value; // 'time60' | 'quiz15'
+  const labelMode = document.getElementById('g5LabelSelect').value; // 'both' | 'hanzi' | 'tailo'
+  const pool = getPool();
+
+  g5 = {
+    mode,
+    labelMode,
+    pool,
+    queue: shuffle(pool),
+    score: 0,
+    combo: 0,
+    maxCombo: 0,
+    correct: 0,
+    totalAnswered: 0,
+    timeLeft: 60,
+    maxTime: 60,
+    lastTickSec: 60,
+    lives: 3,
+    targetTotal: 15,
+    current: null,
+    lock: false,
+    reviewedVegs: [],
+    missedIds: []
+  };
+
+  const lblTxt = labelMode === 'both' ? '台語漢字＋臺羅' : labelMode === 'hanzi' ? '台語漢字' : '臺羅拼音';
+  document.getElementById('g5ModeBadge').textContent = `${scopeName()} ｜ ${lblTxt}`;
+  document.getElementById('g5Score').textContent = '0';
+  document.getElementById('g5Combo').textContent = '0';
+  document.getElementById('g5ComboBox').classList.remove('combo-hot');
+
+  const timerTrack = document.getElementById('g5TimerTrack');
+  if (mode === 'time60') {
+    timerTrack.style.display = 'block';
+    updateG5TimerUI();
+    state.timerInterval = setInterval(() => {
+      g5.timeLeft = Math.max(0, +(g5.timeLeft - 0.2).toFixed(1));
+      updateG5TimerUI();
+      if (g5.timeLeft <= 15 && g5.timeLeft > 0) SoundFX.setBgmMode('rush');
+      else if (g5.timeLeft > 15) SoundFX.setBgmMode('play');
+      const ceilSec = Math.ceil(g5.timeLeft);
+      if (ceilSec <= 5 && ceilSec > 0 && ceilSec < g5.lastTickSec) {
+        g5.lastTickSec = ceilSec;
+        SoundFX.tick(ceilSec <= 3);
+      }
+      if (g5.timeLeft <= 0) {
+        finishGame5('⏰ 驗貨時間到！');
+      }
+    }, 200);
+  } else {
+    timerTrack.style.display = 'none';
+    updateG5LivesUI();
+  }
+
+  nextG5Crate();
+}
+
+function updateG5TimerUI() {
+  document.getElementById('g5ExtraStat').innerHTML = `⏱️ <span class="val">${Math.ceil(g5.timeLeft)}s</span>`;
+  const pct = Math.max(0, Math.min(100, (g5.timeLeft / g5.maxTime) * 100));
+  const fill = document.getElementById('g5TimerFill');
+  fill.style.width = pct + '%';
+  fill.classList.toggle('low', g5.timeLeft <= 12);
+}
+
+function updateG5LivesUI() {
+  const hearts = '❤️'.repeat(g5.lives) + '🤍'.repeat(3 - g5.lives);
+  const qNum = Math.min(g5.totalAnswered + 1, g5.targetTotal);
+  document.getElementById('g5ExtraStat').innerHTML = `${hearts} <span class="val" style="margin-left:6px;">${qNum}/${g5.targetTotal}</span>`;
+}
+
+function nextG5Crate() {
+  if (!g5) return;
+  g5.lock = false;
+  if (g5.queue.length === 0) g5.queue = shuffle(g5.pool);
+  const veg = g5.queue.pop();
+  const isTrue = Math.random() < 0.5;
+  const labelVeg = isTrue
+    ? veg
+    : shuffle(g5.pool.filter(v => v.id !== veg.id))[0];
+
+  const showType = g5.labelMode === 'both'
+    ? (Math.random() < 0.5 ? 'hanzi' : 'tailo')
+    : g5.labelMode;
+
+  g5.current = { veg, labelVeg, isTrue, showType };
+  g5.reviewedVegs.push(veg);
+
+  const img = document.getElementById('g5Img');
+  img.src = VEG_IMAGES[veg.id];
+  img.alt = veg.zh;
+
+  document.getElementById('g5TagType').textContent = showType === 'hanzi' ? '🏷️ 箱上標籤（台語漢字）' : '🏷️ 箱上標籤（臺羅拼音）';
+  document.getElementById('g5TagValue').innerHTML = showType === 'hanzi'
+    ? `<div class="crate-tag-hanzi">${labelVeg.hanzi}</div>`
+    : `<div class="crate-tag-tailo">${labelVeg.tailo}</div>`;
+
+  document.getElementById('btnG5True').disabled = false;
+  document.getElementById('btnG5False').disabled = false;
+  if (g5.mode === 'quiz15') updateG5LivesUI();
+}
+
+function handleG5Judge(userSaysTrue) {
+  if (!g5 || g5.lock || !g5.current) return;
+  g5.lock = true;
+  g5.totalAnswered++;
+  document.getElementById('btnG5True').disabled = true;
+  document.getElementById('btnG5False').disabled = true;
+
+  const { veg, isTrue } = g5.current;
+  const fb = document.getElementById('g5Feedback');
+  const gotRight = (userSaysTrue === isTrue);
+
+  if (gotRight) {
+    g5.combo++;
+    g5.maxCombo = Math.max(g5.maxCombo, g5.combo);
+    g5.correct++;
+    SoundFX.match(g5.combo);
+    const mult = Math.min(3, 1 + Math.floor((g5.combo - 1) / 3) * 0.5);
+    const gained = Math.round(100 * mult);
+    g5.score += gained;
+    markMastered(veg.id);
+
+    let bonusTxt = '';
+    if (g5.mode === 'time60' && g5.combo > 0 && g5.combo % 5 === 0) {
+      g5.timeLeft = Math.min(g5.maxTime, g5.timeLeft + 3);
+      updateG5TimerUI();
+      bonusTxt = ' ⏱️ +3 秒！';
+    }
+
+    document.getElementById('g5Score').textContent = g5.score;
+    document.getElementById('g5Combo').textContent = g5.combo;
+    document.getElementById('g5ComboBox').classList.toggle('combo-hot', g5.combo >= 3);
+
+    fb.className = 'speed-feedback-bar ok';
+    const verb = isTrue ? '✅ 驗貨正確上架！' : '✅ 成功攔截貼錯標籤！';
+    fb.innerHTML = `<span>${verb} +${gained} 分 ｜ 正確標籤：${veg.zh} ＝ ${veg.hanzi}（<span style="font-family:var(--font-tailo)">${veg.tailo}</span>）${bonusTxt}</span>`;
+
+    setTimeout(() => {
+      if (state.view !== 'g5') return;
+      if (g5.mode === 'quiz15' && g5.totalAnswered >= g5.targetTotal) {
+        finishGame5('🎉 15 箱蔬菜驗貨完成！');
+      } else {
+        nextG5Crate();
+      }
+    }, 620);
+  } else {
+    g5.combo = 0;
+    g5.missedIds.push(veg.id);
+    SoundFX.wrong();
+    document.getElementById('g5Combo').textContent = '0';
+    document.getElementById('g5ComboBox').classList.remove('combo-hot');
+
+    if (g5.mode === 'quiz15') {
+      g5.lives = Math.max(0, g5.lives - 1);
+      updateG5LivesUI();
+    }
+
+    fb.className = 'speed-feedback-bar bad';
+    fb.innerHTML = `<span>❌ 哎呀看走眼了！這張圖其實是：${veg.zh} ＝ ${veg.hanzi}（<span style="font-family:var(--font-tailo)">${veg.tailo}</span>）</span>`;
+
+    setTimeout(() => {
+      if (state.view !== 'g5') return;
+      if (g5.mode === 'quiz15' && (g5.lives <= 0 || g5.totalAnswered >= g5.targetTotal)) {
+        finishGame5(g5.lives <= 0 ? '💔 愛心用完了，再挑戰一次！' : '🎉 驗貨完成！');
+      } else {
+        nextG5Crate();
+      }
+    }, 1250);
+  }
+}
+
+function finishGame5(headline) {
+  stopTimers();
+  const accuracy = g5.totalAnswered > 0 ? Math.round((g5.correct / g5.totalAnswered) * 100) : 0;
+  let stars = 1;
+  if (g5.mode === 'time60') {
+    stars = g5.score >= 1600 ? 3 : g5.score >= 900 ? 2 : 1;
+  } else {
+    stars = (g5.lives === 3 && accuracy >= 90) ? 3 : (g5.lives > 0 && accuracy >= 70) ? 2 : 1;
+  }
+
+  const isBest = !state.stats.bestG5 || g5.score > state.stats.bestG5.score;
+  if (isBest && g5.score > 0) {
+    state.stats.bestG5 = { score: g5.score, maxCombo: g5.maxCombo };
+    saveStats(state.stats);
+  }
+
+  openResultModal({
+    stars,
+    title: isBest && g5.score > 0 ? '🏆 刷新驗貨最高分！' : headline,
+    sub: `共檢驗 ${g5.totalAnswered} 箱蔬菜，答對 ${g5.correct} 箱（正確率 ${accuracy}%）`,
+    metrics: [
+      { label: '總得分', value: g5.score },
+      { label: '最高連擊', value: `${g5.maxCombo} 連` },
+      { label: '正確率', value: `${accuracy}%` }
+    ],
+    reviewVegs: g5.reviewedVegs,
+    missedIds: g5.missedIds,
+    onReplay: startGame5
+  });
+}
+
+document.getElementById('btnG5True').addEventListener('click', () => handleG5Judge(true));
+document.getElementById('btnG5False').addEventListener('click', () => handleG5Judge(false));
+document.getElementById('btnStartG5').addEventListener('click', startGame5);
+document.getElementById('btnG5Restart').addEventListener('click', startGame5);
+
+// Keyboard shortcuts for Game 5 (ArrowLeft / O = True, ArrowRight / X = False)
+window.addEventListener('keydown', (e) => {
+  if (state.view !== 'g5' || !g5 || g5.lock) return;
+  if (e.key === 'ArrowLeft' || e.key === 'o' || e.key === 'O') handleG5Judge(true);
+  if (e.key === 'ArrowRight' || e.key === 'x' || e.key === 'X') handleG5Judge(false);
+});
+
+/* ================================================================
+   ALMANAC / STUDY MODE (蔬菜圖鑑溫習室 + 點擊放大卡)
+================================================================ */
+const almanacState = { filter: 'all', mask: 'none', list: [], zoomIdx: -1 };
+
+function getAlmanacList() {
+  return almanacState.filter === 'all'
+    ? VOCAB_DATA
+    : VOCAB_DATA.filter(v => v.group === almanacState.filter);
+}
+
+function renderAlmanac() {
+  const list = getAlmanacList();
+  almanacState.list = list;
+
+  const grid = document.getElementById('almanacGrid');
+  grid.innerHTML = list.map((v, idx) => `
+    <div class="almanac-card" data-idx="${idx}" data-id="${v.id}">
+      <span class="almanac-num">#${String(v.id).padStart(2, '0')}</span>
+      <span class="almanac-badge ${v.group}">${v.group === 'core' ? '原圖必備' : '補充蔬菜'}</span>
+      <img src="${VEG_IMAGES[v.id]}" alt="${v.zh}" />
+      <span class="almanac-zoom-hint">🔍 點擊放大檢視</span>
+      <div class="almanac-fields">
+        <div class="almanac-row ${almanacState.mask === 'hanzi' ? 'masked' : ''}" data-field="hanzi">
+          <span class="type-chip hanzi">台語字</span>
+          <span class="field-val hanzi">${v.hanzi}</span>
+        </div>
+        <div class="almanac-row ${almanacState.mask === 'tailo' ? 'masked' : ''}" data-field="tailo">
+          <span class="type-chip tailo">臺羅</span>
+          <span class="field-val tailo">${v.tailo}</span>
+        </div>
+        <div class="almanac-row ${almanacState.mask === 'zh' ? 'masked' : ''}" data-field="zh">
+          <span class="type-chip zh">中文</span>
+          <span class="field-val">${v.zh}</span>
+        </div>
+      </div>
+      <div class="almanac-note">${v.note}</div>
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('.almanac-card').forEach(card => {
+    // Clicking directly on a masked pill toggles reveal in place
+    card.querySelectorAll('.almanac-row').forEach(row => {
+      row.addEventListener('click', (e) => {
+        if (almanacState.mask !== 'none' && row.dataset.field === almanacState.mask) {
+          e.stopPropagation();
+          SoundFX.flip();
+          row.classList.toggle('masked');
+        }
+      });
+    });
+    // Clicking anywhere else on the card opens the Giant Zoom Flashcard Modal!
+    card.addEventListener('click', () => {
+      openAlmanacZoom(parseInt(card.dataset.idx, 10));
+    });
+  });
+}
+
+function openAlmanacZoom(idx) {
+  if (!almanacState.list.length) return;
+  const total = almanacState.list.length;
+  almanacState.zoomIdx = ((idx % total) + total) % total;
+  const v = almanacState.list[almanacState.zoomIdx];
+  SoundFX.flip();
+
+  document.getElementById('zoomBadges').innerHTML = `
+    <span class="almanac-num" style="position:static;">#${String(v.id).padStart(2, '0')}</span>
+    <span class="almanac-badge ${v.group}" style="position:static;">${v.group === 'core' ? '原圖必備' : '補充蔬菜'}</span>
+    <span class="zoom-cat-chip">${v.category}</span>
+  `;
+  const img = document.getElementById('zoomImg');
+  img.src = VEG_IMAGES[v.id];
+  img.alt = v.zh;
+
+  const fieldsEl = document.getElementById('zoomFields');
+  fieldsEl.innerHTML = `
+    <div class="zoom-row primary-tw ${almanacState.mask === 'hanzi' ? 'masked' : ''}" data-field="hanzi">
+      <span class="type-chip hanzi" style="font-size:13px; padding:4px 10px;">✍️ 台語漢字</span>
+      <span class="z-val hanzi">${v.hanzi}</span>
+    </div>
+    <div class="zoom-row ${almanacState.mask === 'tailo' ? 'masked' : ''}" data-field="tailo">
+      <span class="type-chip tailo" style="font-size:13px; padding:4px 10px;">🔤 臺羅拼音</span>
+      <span class="z-val tailo">${v.tailo}</span>
+    </div>
+    <div class="zoom-row ${almanacState.mask === 'zh' ? 'masked' : ''}" data-field="zh">
+      <span class="type-chip zh" style="font-size:13px; padding:4px 10px;">📝 華語 (中文)</span>
+      <span class="z-val zh">${v.zh}</span>
+    </div>
+  `;
+  fieldsEl.querySelectorAll('.zoom-row').forEach(row => {
+    row.addEventListener('click', () => {
+      if (almanacState.mask !== 'none' && row.dataset.field === almanacState.mask) {
+        SoundFX.flip();
+        row.classList.toggle('masked');
+      }
+    });
+  });
+
+  document.getElementById('zoomNote').textContent = '💡 ' + v.note;
+  document.getElementById('zoomCounter').textContent = `${almanacState.zoomIdx + 1} / ${total}`;
+  document.getElementById('almanacModal').classList.add('open');
+}
+
+function closeAlmanacZoom() {
+  document.getElementById('almanacModal').classList.remove('open');
+  almanacState.zoomIdx = -1;
+}
+
+document.getElementById('btnZoomClose').addEventListener('click', closeAlmanacZoom);
+document.getElementById('btnZoomPrev').addEventListener('click', () => openAlmanacZoom(almanacState.zoomIdx - 1));
+document.getElementById('btnZoomNext').addEventListener('click', () => openAlmanacZoom(almanacState.zoomIdx + 1));
+document.getElementById('almanacModal').addEventListener('click', (e) => {
+  if (e.target.id === 'almanacModal') closeAlmanacZoom();
+});
+
+window.addEventListener('keydown', (e) => {
+  if (!document.getElementById('almanacModal').classList.contains('open')) return;
+  if (e.key === 'Escape') closeAlmanacZoom();
+  if (e.key === 'ArrowLeft') openAlmanacZoom(almanacState.zoomIdx - 1);
+  if (e.key === 'ArrowRight') openAlmanacZoom(almanacState.zoomIdx + 1);
+});
+
+document.querySelectorAll('#almanacFilterGroup .seg-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    SoundFX.select();
+    almanacState.filter = btn.dataset.filter;
+    document.querySelectorAll('#almanacFilterGroup .seg-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    renderAlmanac();
+  });
+});
+
+document.querySelectorAll('#almanacMaskGroup .seg-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    SoundFX.select();
+    almanacState.mask = btn.dataset.mask;
+    document.querySelectorAll('#almanacMaskGroup .seg-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    renderAlmanac();
+  });
+});
+
+/* Initial render */
+updateHomeUI();
+</script>
+</body>
+</html>

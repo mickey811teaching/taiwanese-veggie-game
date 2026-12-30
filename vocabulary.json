@@ -1,0 +1,218 @@
+[
+  {
+    "id": 1,
+    "group": "core",
+    "zh": "高麗菜",
+    "hanzi": "高麗菜",
+    "tailo": "ko-lê-tshài",
+    "category": "葉菜類",
+    "note": "台灣餐桌最常見的高麗菜，清炒或煮火鍋都清甜好吃！"
+  },
+  {
+    "id": 2,
+    "group": "core",
+    "zh": "菠菜",
+    "hanzi": "菠薐仔",
+    "tailo": "pue-lîng-á",
+    "category": "葉菜類",
+    "note": "菠菜在台語稱作「菠薐仔」，菜根帶點淡淡粉紅色喔！"
+  },
+  {
+    "id": 3,
+    "group": "core",
+    "zh": "空心菜",
+    "hanzi": "蕹菜",
+    "tailo": "ìng-tshài",
+    "category": "葉菜類",
+    "note": "莖部中空的空心菜，台語漢字寫作「蕹菜」，炒蒜頭最香了！"
+  },
+  {
+    "id": 4,
+    "group": "core",
+    "zh": "白蘿蔔",
+    "hanzi": "菜頭",
+    "tailo": "tshài-thâu",
+    "category": "根莖類",
+    "note": "白蘿蔔台語叫「菜頭」，過年吃菜頭粿象徵「好彩頭」！"
+  },
+  {
+    "id": 5,
+    "group": "core",
+    "zh": "紅蘿蔔",
+    "hanzi": "紅菜頭",
+    "tailo": "âng-tshài-thâu",
+    "category": "根莖類",
+    "note": "紅蘿蔔台語就叫「紅菜頭」，富含胡蘿蔔素對眼睛很好！"
+  },
+  {
+    "id": 6,
+    "group": "core",
+    "zh": "玉米",
+    "hanzi": "番麥",
+    "tailo": "huan-be̍h",
+    "category": "果實類",
+    "note": "早期由海外傳入台灣，因此台語把玉米叫做「番麥」。"
+  },
+  {
+    "id": 7,
+    "group": "core",
+    "zh": "番茄",
+    "hanzi": "柑仔蜜",
+    "tailo": "kam-á-bi̍t",
+    "category": "瓜果類",
+    "note": "台語稱番茄為「柑仔蜜」，南部也流行沾薑汁醬油吃呢！"
+  },
+  {
+    "id": 8,
+    "group": "core",
+    "zh": "茄子",
+    "hanzi": "茄仔",
+    "tailo": "kiô-á",
+    "category": "瓜果類",
+    "note": "紫色細長亮晶晶的茄子，台語親切地稱呼為「茄仔」。"
+  },
+  {
+    "id": 9,
+    "group": "core",
+    "zh": "南瓜",
+    "hanzi": "金瓜",
+    "tailo": "kim-kue",
+    "category": "瓜果類",
+    "note": "果肉金黃香甜，台語叫做「金瓜」，炒「金瓜米粉」超美味！"
+  },
+  {
+    "id": 10,
+    "group": "core",
+    "zh": "絲瓜",
+    "hanzi": "菜瓜",
+    "tailo": "tshài-kue",
+    "category": "瓜果類",
+    "note": "台語稱絲瓜為「菜瓜」，曬乾後的絲瓜絡就是天然菜瓜布喔！"
+  },
+  {
+    "id": 11,
+    "group": "core",
+    "zh": "花椰菜",
+    "hanzi": "花菜",
+    "tailo": "hue-tshài",
+    "category": "花菜類",
+    "note": "一朵朵像小花束的花椰菜，台語簡稱「花菜」。"
+  },
+  {
+    "id": 12,
+    "group": "core",
+    "zh": "小黃瓜",
+    "hanzi": "瓜仔哖",
+    "tailo": "kue-á-nî",
+    "category": "瓜果類",
+    "note": "細長深綠、清脆爽口的小黃瓜，台語稱作「瓜仔哖（kue-á-nî）」，常用來涼拌或配菜；體型較大的胡瓜（大黃瓜）才叫做「刺瓜仔」喔！"
+  },
+  {
+    "id": 13,
+    "group": "extra",
+    "zh": "地瓜",
+    "hanzi": "番薯",
+    "tailo": "han-tsî",
+    "category": "根莖類",
+    "note": "台灣的地形就像一條番薯，地瓜在台語中叫作「番薯」。"
+  },
+  {
+    "id": 14,
+    "group": "extra",
+    "zh": "豆芽菜",
+    "hanzi": "豆菜",
+    "tailo": "tāu-tshài",
+    "category": "芽菜類",
+    "note": "綠豆或黃豆發出的嫩芽，台語叫「豆菜」，切仔麵裡少不了它！"
+  },
+  {
+    "id": 15,
+    "group": "extra",
+    "zh": "洋蔥",
+    "hanzi": "蔥頭",
+    "tailo": "tshang-thâu",
+    "category": "根莖類",
+    "note": "一層又一層的洋蔥，台語常稱作「蔥頭」，炒熟後非常甘甜！"
+  },
+  {
+    "id": 16,
+    "group": "extra",
+    "zh": "芋頭",
+    "hanzi": "芋仔",
+    "tailo": "ōo-á",
+    "category": "根莖類",
+    "note": "切開有紫色紋路的芋頭，台語叫「芋仔」，煮甜湯或火鍋都很棒！"
+  },
+  {
+    "id": 17,
+    "group": "extra",
+    "zh": "青椒",
+    "hanzi": "大同仔",
+    "tailo": "tāi-tông-á",
+    "category": "瓜果類",
+    "note": "脆甜帶點獨特香氣的青椒，台語有個很有趣的名字叫「大同仔」！"
+  },
+  {
+    "id": 18,
+    "group": "extra",
+    "zh": "四季豆",
+    "hanzi": "敏豆",
+    "tailo": "bín-tāu",
+    "category": "豆莢類",
+    "note": "清脆爽口的四季豆，台語叫「敏豆」（或「敏豆仔」），乾煸或清炒都超下飯！"
+  },
+  {
+    "id": 19,
+    "group": "extra",
+    "zh": "青蔥",
+    "hanzi": "蔥仔",
+    "tailo": "tshang-á",
+    "category": "辛香類",
+    "note": "料理提香好幫手青蔥，台語叫「蔥仔」，做成蔥油餅香噴噴！"
+  },
+  {
+    "id": 20,
+    "group": "extra",
+    "zh": "老薑",
+    "hanzi": "薑母",
+    "tailo": "kiunn-bó",
+    "category": "辛香類",
+    "note": "成熟辛辣的老薑台語叫「薑母」，冬天煮「薑母鴨」最暖身！"
+  },
+  {
+    "id": 21,
+    "group": "extra",
+    "zh": "辣椒",
+    "hanzi": "番仔薑",
+    "tailo": "huan-á-kiunn",
+    "category": "辛香類",
+    "note": "紅通通的辣椒台語叫做「番仔薑」，味道辛辣帶勁！"
+  },
+  {
+    "id": 22,
+    "group": "extra",
+    "zh": "香菜",
+    "hanzi": "芫荽",
+    "tailo": "iân-sui",
+    "category": "辛香類",
+    "note": "台灣小吃常見的香菜，台語漢字寫作「芫荽」，花生捲冰淇淋跟麵線常會加喔！"
+  },
+  {
+    "id": 23,
+    "group": "extra",
+    "zh": "瓠瓜",
+    "hanzi": "匏仔",
+    "tailo": "pû-á",
+    "category": "瓜果類",
+    "note": "清甜軟嫩的瓠瓜台語叫「匏仔」，煮匏仔湯或煎匏仔餅都是古早味！"
+  },
+  {
+    "id": 24,
+    "group": "extra",
+    "zh": "青江菜",
+    "hanzi": "湯匙仔菜",
+    "tailo": "thng-sî-á-tshài",
+    "category": "葉菜類",
+    "note": "葉柄白胖胖像湯匙一樣，所以台語把青江菜叫做「湯匙仔菜」！"
+  }
+]
